@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { FormEvent, useState } from "react";
 
 type Payload = { email: string; company: string; cloud: string; frameworks: string[] };
@@ -39,12 +40,12 @@ export function EarlyAccessForm({ onSubmit }: { onSubmit?: (p: Payload) => Promi
   }
 
   const wrapperClass =
-    "relative max-w-2xl mx-auto rounded-2xl border border-[color:var(--accent)]/25 bg-gradient-to-br from-[#10193a] to-[color:var(--bg-card)] shadow-[0_20px_60px_-15px_rgba(56,189,248,0.25)] p-10";
+    "relative max-w-2xl mx-auto rounded-2xl border border-[color:var(--hair)] bg-[color:var(--surface)] p-10";
 
   if (done) {
     return (
       <div id="early-access" className={`${wrapperClass} text-center`}>
-        <p className="text-[color:var(--text)] text-lg">You're on the list. We'll reach out within 2 business days.</p>
+        <p className="text-[color:var(--text)] text-lg">You&apos;re on the list. We&apos;ll reach out within 2 business days.</p>
       </div>
     );
   }
@@ -52,8 +53,8 @@ export function EarlyAccessForm({ onSubmit }: { onSubmit?: (p: Payload) => Promi
   return (
     <form id="early-access" onSubmit={handle} className={`${wrapperClass} grid gap-5`}>
       <div>
-        <h2 className="text-3xl font-semibold text-[color:var(--text)] tracking-tight">Request early access.</h2>
-        <p className="text-sm text-[color:var(--text-dim)] mt-2">We'll reach out within 2 business days with onboarding steps.</p>
+        <h2 className="display text-4xl sm:text-5xl text-[color:var(--text)]">Request early access.</h2>
+        <p className="text-sm text-[color:var(--text-dim)] mt-2">We&apos;ll reach out within 2 business days with onboarding steps.</p>
       </div>
       <label className="grid gap-1.5 text-sm font-medium text-[color:var(--text-dim)]">
         Work email
@@ -88,7 +89,7 @@ export function EarlyAccessForm({ onSubmit }: { onSubmit?: (p: Payload) => Promi
       <fieldset className="grid gap-2.5">
         <legend className="text-sm font-medium text-[color:var(--text-dim)]">Which framework first?</legend>
         <div className="flex flex-wrap gap-3 text-sm text-[color:var(--text)]">
-          {["DPDP", "SOC 2", "ISO 27001"].map(f => (
+          {["DPDP", "CERT-In", "ISO 27001", "SOC 2"].map(f => (
             <label
               key={f}
               className="inline-flex items-center gap-2 bg-[color:var(--bg)] border border-[color:var(--border)] rounded-lg px-3 py-2 cursor-pointer hover:border-[color:var(--accent)]/60 transition"
@@ -101,10 +102,14 @@ export function EarlyAccessForm({ onSubmit }: { onSubmit?: (p: Payload) => Promi
       <button
         type="submit"
         disabled={submitting}
-        className="mt-2 bg-[color:var(--accent-cta)] text-white px-5 py-3.5 rounded-lg font-medium text-base hover:bg-blue-500 disabled:opacity-60 transition"
+        className="mt-2 bg-[color:var(--text)] text-[color:var(--bg)] px-5 py-3.5 rounded-lg font-medium text-base hover:bg-white disabled:opacity-60 transition"
       >
         {submitting ? "Submitting…" : "Request Early Access →"}
       </button>
+      <p className="text-xs leading-relaxed text-[color:var(--text-muted)]">
+        We use these details only to reply about access to Compli. See the{" "}
+        <Link href="/privacy" className="underline underline-offset-4 hover:text-[color:var(--text)]">privacy policy</Link>.
+      </p>
     </form>
   );
 }

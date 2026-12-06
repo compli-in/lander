@@ -1,9 +1,11 @@
 import { TopNav } from "@/components/TopNav";
-import { HeroLive } from "@/components/HeroLive";
-import { SeeItCatch } from "@/components/SeeItCatch";
-import { IndiaComparison } from "@/components/IndiaComparison";
-import { HowItWorksNew } from "@/components/HowItWorksNew";
-import { AgenticPreview } from "@/components/AgenticPreview";
+import { Hero } from "@/components/Hero";
+import { Scenario } from "@/components/Scenario";
+import { Platform } from "@/components/Platform";
+import { Agents } from "@/components/Agents";
+import { Trust } from "@/components/Trust";
+import { CallToAction, Faq } from "@/components/Faq";
+import { faqs } from "@/data/faq";
 import { EarlyAccessForm } from "@/components/EarlyAccessForm";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
@@ -13,31 +15,27 @@ const organizationSchema = {
   "@type": "Organization",
   name: "Compli",
   url: "https://compli.in",
-  description: "DPDP-first cloud compliance automation platform built in India. Continuously scan AWS, Azure, GCP, and Kubernetes against DPDP Act, SOC 2, and ISO 27001 controls.",
+  description: "The agentic compliance platform built in India. A knowledge graph of your company with AI agents working on it, covering the DPDP Act, CERT-In, ISO 27001 and SOC 2.",
   foundingDate: "2026",
   sameAs: [],
 };
 
 const websiteSchema = {
   "@context": "https://schema.org", "@type": "WebSite", name: "Compli", url: "https://compli.in",
-  description: "India's DPDP-first cloud compliance automation platform.",
+  description: "India's agentic compliance platform.",
 };
 
 const softwareSchema = {
   "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Compli",
   applicationCategory: "BusinessApplication", operatingSystem: "Web",
-  description: "DPDP-first cloud compliance automation. Continuously scan AWS, Azure, GCP, and Kubernetes against DPDP Act, SOC 2, and ISO 27001 controls in real time.",
+  description: "Agentic compliance automation. A knowledge graph of your company, with AI agents that find gaps, draft fixes and gather proof for the DPDP Act, CERT-In, ISO 27001 and SOC 2.",
   offers: { "@type": "Offer", availability: "https://schema.org/InStock", price: "0", priceCurrency: "INR" },
 };
 
 const faqSchema = {
-  "@context": "https://schema.org", "@type": "FAQPage",
-  mainEntity: [
-    { "@type": "Question", name: "Is Compli DPDP-compliant?", acceptedAnswer: { "@type": "Answer", text: "Yes — Compli is DPDP-first, with native coverage of the DPDP Act on day one." }},
-    { "@type": "Question", name: "Does Compli support SOC 2?", acceptedAnswer: { "@type": "Answer", text: "Yes — SOC 2 is supported alongside DPDP Act and ISO 27001." }},
-    { "@type": "Question", name: "Where is data stored?", acceptedAnswer: { "@type": "Answer", text: "Data resides in AWS ap-south-1 (Mumbai, India) by default." }},
-    { "@type": "Question", name: "Do you integrate with Indian auditors?", acceptedAnswer: { "@type": "Answer", text: "Yes — Compli is partnered with CERT-In listed auditors for Indian engagements." }},
-  ],
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
 };
 
 export default function Home() {
@@ -49,12 +47,14 @@ export default function Home() {
       <JsonLd data={faqSchema} />
       <TopNav />
       <main>
-        <HeroLive />
-        <SeeItCatch />
-        <IndiaComparison />
-        <HowItWorksNew />
-        <AgenticPreview />
-        <section className="bg-[color:var(--bg)] py-24 px-6"><EarlyAccessForm /></section>
+        <Hero />
+        <Scenario />
+        <CallToAction title="This is an ordinary night in Compli." body="Connect a read-only cloud role and see what your own graph finds by tomorrow morning." />
+        <Platform />
+        <Agents />
+        <Trust />
+        <Faq />
+        <section className="border-t border-[color:var(--hair)] bg-[color:var(--bg)] px-6 py-28"><EarlyAccessForm /></section>
       </main>
       <Footer />
     </div>

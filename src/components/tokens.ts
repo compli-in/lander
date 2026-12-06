@@ -1,17 +1,18 @@
 export const colors = {
-  bg: "#0b1220",
-  bgCard: "#0f1830",
-  border: "#1d2a44",
-  text: "#e6edf7",
-  textDim: "#a9b7d1",
-  textMuted: "#8aa0c7",
+  bg: "#0a0a0b",
+  bgCard: "#111113",
+  border: "#222226",
+  text: "#ededed",
+  textDim: "#a1a1a6",
+  textMuted: "#8b8b93",
   accent: "#7dd3fc",
-  accentCta: "#2563eb",
+  accentCta: "#ededed",
   warm: "#b45309",
   cream: "#f7f6f2",
-  pass: "#34d399",
-  med: "#f59e0b",
-  high: "#ef4444",
+  pass: "#3ecf8e",
+  med: "#f5b544",
+  high: "#f2555a",
+  bgDeep: "#070708",
 } as const;
 
 export const durations = {
