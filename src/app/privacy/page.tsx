@@ -30,13 +30,22 @@ export default function PrivacyPage() {
             <strong>Email you send us.</strong> If you write to hello@compli.in we keep the correspondence so we can answer.
           </li>
         </ul>
-        <p>The website does not use advertising or analytics trackers.</p>
+        <p>
+          <strong>Visit counts without cookies.</strong> We use Cloudflare Web Analytics to count page views. It sets no cookies,
+          stores nothing on your device and does not identify you.
+        </p>
+        <p>
+          <strong>Analytics, only if you agree.</strong> If you choose &ldquo;Allow analytics&rdquo;, Google Analytics sets cookies
+          and records which pages you visit, roughly where you are and what device you use, so we can see what is read. If you
+          choose &ldquo;No thanks&rdquo;, nothing is loaded. You can change your choice at any time with &ldquo;Cookie
+          settings&rdquo; at the bottom of any page. The website does not use advertising trackers.
+        </p>
       </section>
       <section>
         <h2>Who we share it with</h2>
         <p>
           Form submissions are delivered to our internal Slack workspace so the team can respond, and the website is served by our
-          hosting provider. We do not sell personal data or share it for anyone else&apos;s marketing.
+          hosting provider. If you allow analytics, visit data is processed by Google. We do not sell personal data or share it for anyone else&apos;s marketing.
         </p>
       </section>
       <section>

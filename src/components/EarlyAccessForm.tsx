@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import { track } from "./Analytics";
 
 type Payload = { email: string; company: string; cloud: string; frameworks: string[] };
 
@@ -33,6 +34,8 @@ export function EarlyAccessForm({ onSubmit }: { onSubmit?: (p: Payload) => Promi
         });
         if (!res.ok) throw new Error("Submission failed");
       }
+      // Counted without the email or company: only that a request happened, and for which cloud.
+      track("generate_lead", { cloud: payload.cloud });
       setDone(true);
     } finally {
       setSubmitting(false);

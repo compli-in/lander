@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@/components/Analytics";
 
 const geist = Geist({
   variable: "--font-geist",
@@ -92,6 +93,7 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth">
       <body className={`${geist.variable} ${geistMono.variable} ${display.variable} font-sans antialiased`}>
         {children}
+        <Analytics measurementId={process.env.NEXT_PUBLIC_GA_ID} />
       </body>
     </html>
   );

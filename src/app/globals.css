@@ -40,8 +40,8 @@ html {
 }
 
 body {
-  background: var(--color-background);
-  color: var(--color-foreground);
+  background: var(--bg);
+  color: var(--text);
 }
 
 /* Smooth scroll offset for fixed header */

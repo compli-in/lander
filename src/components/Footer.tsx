@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "./Analytics";
 
 export default function Footer() {
   return (
@@ -33,6 +34,7 @@ export default function Footer() {
             <Link href="/terms" className="hover:text-[color:var(--text)] transition-colors">
               Terms
             </Link>
+            <CookieSettingsButton enabled={Boolean(process.env.NEXT_PUBLIC_GA_ID)} />
             <a href="mailto:hello@compli.in" className="hover:text-[color:var(--text)] transition-colors">
               Contact
             </a>
