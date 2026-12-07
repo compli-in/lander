@@ -42,6 +42,32 @@ export default function TermsPage() {
         </p>
       </section>
       <section>
+        <h2>No warranty</h2>
+        <p>
+          The website is provided as it is. We try to keep it accurate and available, but we do not promise that it is free of
+          errors, complete, up to date, or always reachable.
+        </p>
+      </section>
+      <section>
+        <h2>Limit of our liability</h2>
+        <p>
+          To the extent the law allows, Compli is not liable for any indirect or consequential loss, or for loss of profit, business
+          or data, arising from your use of this website or from relying on what it says. Nothing in these terms limits liability
+          that cannot be limited under the law that applies.
+        </p>
+      </section>
+      <section>
+        <h2>Governing law</h2>
+        <p>
+          These terms are governed by the laws of India. Any dispute about them or about this website will be decided by the courts
+          of India.
+        </p>
+      </section>
+      <section>
+        <h2>Changes</h2>
+        <p>If we change these terms we will update the date at the top of this page.</p>
+      </section>
+      <section>
         <h2>Contact</h2>
         <p>
           Questions about these terms: <a href="mailto:hello@compli.in">hello@compli.in</a>.
