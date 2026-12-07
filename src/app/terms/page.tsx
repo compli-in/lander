@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 
-// Not indexed until the text has been reviewed.
 export const metadata: Metadata = {
   title: "Terms of Use",
   description: "Terms for using the compli.in website.",
-  robots: { index: false, follow: true },
 };
 
-/** Terms for the website. A draft: see the banner. */
+/** Terms for the website. */
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Use" updated="7 December 2026" draft>
+    <LegalPage title="Terms of Use" updated="7 December 2026">
       <section>
         <h2>What these terms cover</h2>
         <p>
