@@ -23,8 +23,8 @@ export default function PrivacyPage() {
         <h2>What we collect and why</h2>
         <ul>
           <li>
-            <strong>Early access requests.</strong> When you submit the form we collect your work email, company name, primary cloud
-            and the frameworks you are interested in. We use this only to reply to you about access to Compli.
+            <strong>Early access requests.</strong> When you submit the form we collect your work email, company name,
+            the frameworks you are interested in and, if you choose to say, what you want covered. We use this only to reply to you about access to Compli.
           </li>
           <li>
             <strong>Email you send us.</strong> If you write to hello@compli.in we keep the correspondence so we can answer.
