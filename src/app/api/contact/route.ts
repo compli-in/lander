@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
-  const { email, company, cloud, frameworks } = await req.json();
+  const { email, company, coverage, frameworks } = await req.json();
 
   if (!email) {
     return NextResponse.json({ error: "Email is required" }, { status: 400 });
@@ -11,7 +11,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Webhook not configured" }, { status: 500 });
   }
 
-  const frameworksStr = Array.isArray(frameworks) && frameworks.length ? frameworks.join(", ") : "—";
+  const list = (value: unknown) => (Array.isArray(value) && value.length ? value.map(String).join(", ") : "—");
+  const frameworksStr = list(frameworks);
+  const coverageStr = list(coverage);
 
   try {
     await fetch(process.env.SLACK_WEBHOOK_URL, {
@@ -32,7 +34,7 @@ export async function POST(req: NextRequest) {
             fields: [
               { type: "mrkdwn", text: `*Email:*\n${email}` },
               { type: "mrkdwn", text: `*Company:*\n${company || "—"}` },
-              { type: "mrkdwn", text: `*Primary cloud:*\n${cloud || "—"}` },
+              { type: "mrkdwn", text: `*Wants covered:*\n${coverageStr}` },
               { type: "mrkdwn", text: `*Frameworks:*\n${frameworksStr}` },
             ],
           },

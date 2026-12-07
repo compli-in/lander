@@ -1,0 +1,35 @@
+/** Questions shown on the home page. The same list feeds the structured data, so the two never drift apart. */
+export const faqs: { question: string; answer: string }[] = [
+  {
+    question: "What makes Compli agentic?",
+    answer:
+      "Five AI agents work on a knowledge graph of your company. They start scans, classify data stores, draft fixes, turn policy sentences into checks and chase evidence. Each proposal comes with its reasoning, and a named person approves it.",
+  },
+  {
+    question: "Can an agent change something without my approval?",
+    answer:
+      "No. The only thing an agent does by itself is start a read-only scan. Everything else is a proposal that waits for a named person, in the app or in Slack, and every decision is written to a tamper-evident log.",
+  },
+  {
+    question: "Does Compli cover the DPDP Act?",
+    answer: "Yes. Compli is DPDP-first, with native coverage of the DPDP Act and Rules from day one, alongside CERT-In directions.",
+  },
+  {
+    question: "Does Compli support SOC 2 and ISO 27001?",
+    answer:
+      "Yes. Both are supported alongside the DPDP Act and CERT-In. One shared set of controls sits under all four, so work done for one framework counts toward the others where they overlap.",
+  },
+  {
+    question: "Where is data stored?",
+    answer: "Data resides in AWS ap-south-1 (Mumbai, India) by default.",
+  },
+  {
+    question: "What does the AI model see?",
+    answer:
+      "Account ids, resource names and people are replaced with placeholders before anything is sent to a model. You can use a hosted model or one you run yourself.",
+  },
+  {
+    question: "Do you work with Indian auditors?",
+    answer: "Yes. Compli is partnered with CERT-In listed auditors for Indian engagements.",
+  },
+];

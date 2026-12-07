@@ -1,9 +1,24 @@
 import type { Metadata } from "next";
-import { Figtree } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@/components/Analytics";
 
-const figtree = Figtree({
-  variable: "--font-figtree",
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const display = Instrument_Serif({
+  variable: "--font-display",
+  weight: "400",
+  style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -11,12 +26,15 @@ const figtree = Figtree({
 export const metadata: Metadata = {
   metadataBase: new URL("https://compli.in"),
   title: {
-    default: "Compli · DPDP-first cloud compliance for India",
+    default: "Compli · The agentic compliance platform for India",
     template: "%s | Compli",
   },
   description:
-    "Continuously scan AWS, Azure, GCP, and Kubernetes against DPDP Act, SOC 2, and ISO 27001. Built in India, for India-first compliance.",
+    "Compli builds a living knowledge graph of your company and puts AI agents to work on it: DPDP Act, CERT-In, ISO 27001 and SOC 2, with every answer traced to its proof. Built in India.",
   keywords: [
+    "agentic compliance",
+    "compliance knowledge graph",
+    "AI compliance agents",
     "cloud compliance",
     "SOC 2 automation",
     "ISO 27001",
@@ -39,9 +57,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Compli — Cloud Compliance Automation for SOC 2, ISO 27001 & DPDP Act",
+    title: "Compli — The agentic compliance platform for India",
     description:
-      "Continuously scan AWS, Azure, GCP, and Kubernetes against SOC 2, ISO 27001, and DPDP Act. India's cloud compliance platform.",
+      "A knowledge graph of your company, with AI agents working on it. DPDP Act, CERT-In, ISO 27001 and SOC 2, every answer traced to its proof.",
     url: "https://compli.in",
     siteName: "Compli",
     locale: "en_US",
@@ -49,9 +67,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Compli — Cloud Compliance Automation for SOC 2, ISO 27001 & DPDP Act",
+    title: "Compli — The agentic compliance platform for India",
     description:
-      "Continuously scan AWS, Azure, GCP, and Kubernetes against SOC 2, ISO 27001, and DPDP Act. India's cloud compliance platform.",
+      "A knowledge graph of your company, with AI agents working on it. DPDP Act, CERT-In, ISO 27001 and SOC 2, every answer traced to its proof.",
   },
   robots: {
     index: true,
@@ -73,8 +91,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${figtree.variable} font-sans antialiased`}>
+      <body className={`${geist.variable} ${geistMono.variable} ${display.variable} font-sans antialiased`}>
         {children}
+        <Analytics measurementId={process.env.NEXT_PUBLIC_GA_ID} />
       </body>
     </html>
   );

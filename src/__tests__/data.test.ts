@@ -1,25 +1,20 @@
 import { describe, it, expect } from "vitest";
-import { findings } from "@/data/findings";
-import { frameworks } from "@/data/frameworks";
+import { agents } from "@/components/Agents";
+import { steps } from "@/components/Scenario";
 import { comparisonRows } from "@/data/comparison";
 
-describe("data", () => {
-  it("has at least 6 findings", () => {
-    expect(findings.length).toBeGreaterThanOrEqual(6);
-    findings.forEach(f => {
-      expect(f.severity).toMatch(/^(HIGH|MED|PASS)$/);
-      expect(f.title).toBeTruthy();
-      expect(f.controlRef).toBeTruthy();
+describe("content", () => {
+  it("tells the story in seven steps, each with a screen", () => {
+    expect(steps).toHaveLength(7);
+    steps.forEach((s) => {
+      expect(s.title).toBeTruthy();
+      expect(s.window).toBeTruthy();
     });
   });
 
-  it("has 3 frameworks with control counts", () => {
-    expect(frameworks).toHaveLength(3);
-    frameworks.forEach(f => {
-      expect(f.total).toBeGreaterThan(0);
-      expect(f.automated).toBeLessThanOrEqual(f.total);
-      expect(f.sampleControls.length).toBeGreaterThanOrEqual(3);
-    });
+  it("has five agents and only the scanner acts by itself", () => {
+    expect(agents).toHaveLength(5);
+    expect(agents.filter((a) => a.auto).map((a) => a.name)).toEqual(["Scanner"]);
   });
 
   it("has 5 comparison rows", () => {
