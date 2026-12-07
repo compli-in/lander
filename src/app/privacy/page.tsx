@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 
-// Not indexed until the text has been reviewed.
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How Compli handles personal data collected through compli.in.",
-  robots: { index: false, follow: true },
 };
 
-/** Privacy notice for the website. A draft: see the banner. */
+/** Privacy notice for the website. */
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="7 December 2026" draft>
+    <LegalPage title="Privacy Policy" updated="7 December 2026">
       <section>
         <h2>Who we are</h2>
         <p>
