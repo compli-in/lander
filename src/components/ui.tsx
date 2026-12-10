@@ -83,6 +83,25 @@ export function StatusPill({ status, children }: { status: Status; children?: Re
   );
 }
 
+/**
+ * The Compli logo: three bars filled to different lengths.
+ *
+ * @param className - sizing classes for the svg
+ * @returns the logo as an inline svg
+ */
+export function LogoMark({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+      <rect x="6" y="10" width="28" height="5" rx="2.5" fill="#26262b" />
+      <rect x="6" y="10" width="22" height="5" rx="2.5" fill="#0EA5E9" />
+      <rect x="6" y="18" width="28" height="5" rx="2.5" fill="#26262b" />
+      <rect x="6" y="18" width="26" height="5" rx="2.5" fill="#0EA5E9" opacity="0.7" />
+      <rect x="6" y="26" width="28" height="5" rx="2.5" fill="#26262b" />
+      <rect x="6" y="26" width="18" height="5" rx="2.5" fill="#0EA5E9" opacity="0.45" />
+    </svg>
+  );
+}
+
 /** The mark that says an agent did something. */
 export function AgentMark({ className = "" }: { className?: string }) {
   return (

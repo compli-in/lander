@@ -11,6 +11,11 @@ export const faqs: { question: string; answer: string }[] = [
       "No. The only thing an agent does by itself is start a read-only scan. Everything else is a proposal that waits for a named person, in the app or in Slack, and every decision is written to a tamper-evident log.",
   },
   {
+    question: "Can I use Compli from Claude, Cursor or another AI assistant?",
+    answer:
+      "Yes. Compli is an MCP server, so any assistant that speaks the Model Context Protocol can ask the graph why a requirement is not met, what an asset affects or what rests on a person. It sees only what the signed-in person is allowed to see, and it cannot approve anything on their behalf.",
+  },
+  {
     question: "Does Compli cover the DPDP Act?",
     answer: "Yes. Compli is DPDP-first, with native coverage of the DPDP Act and Rules from day one, alongside CERT-In directions.",
   },

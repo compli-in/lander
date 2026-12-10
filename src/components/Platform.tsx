@@ -130,7 +130,7 @@ const LAYERS = [
     fig: "Fig 2.2",
     name: "Ontology",
     figure: <OntologyFigure />,
-    body: "A typed model of what compliance is made of: 52 kinds of asset, 31 kinds of fact, and how regulations, controls and rules relate. Indian regulation is modelled first.",
+    body: "A typed model of what compliance is made of: 120 kinds of asset, 89 kinds of fact, and how regulations, controls and rules relate. Indian regulation is modelled first.",
     stat: "172 requirements · 101 shared controls",
   },
   {

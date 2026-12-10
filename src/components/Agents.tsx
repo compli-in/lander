@@ -63,11 +63,12 @@ export function Agents() {
           </ul>
         </Reveal>
 
-        <Reveal className="mt-14 grid gap-8 md:grid-cols-3">
+        <Reveal className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {[
             ["Typed actions, not free text", "An agent can only propose things the platform knows how to carry out and undo. It cannot improvise."],
             ["Masked before the model", "Account ids, resource names and people are replaced with placeholders before anything is sent to a model."],
             ["Your choice of model", "Use a hosted model or one you run yourself. The agents still work from rules alone when no model is connected."],
+            ["Open to your own assistant", "Compli is an MCP server. Claude, Cursor or any assistant that speaks MCP can question the graph with the permissions of the person using it."],
           ].map(([title, body]) => (
             <div key={title}>
               <h3 className="text-[15px] font-medium text-[color:var(--text)]">{title}</h3>
