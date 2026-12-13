@@ -2,7 +2,7 @@
 
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { AgentMark, EASE, Heading, StatusPill, Window } from "./ui";
+import { AgentMark, EASE, Heading, LogoMark, StatusPill, Window } from "./ui";
 
 interface Step {
   time: string;
@@ -118,8 +118,8 @@ function SlackStage() {
   return (
     <div className="p-5">
       <div className="flex gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[color:var(--accent)]">
-          <AgentMark className="h-4 w-4" />
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10">
+          <LogoMark className="h-6 w-6" />
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-[13px]">
