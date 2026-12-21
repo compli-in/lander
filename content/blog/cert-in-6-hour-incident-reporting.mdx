@@ -1,0 +1,108 @@
+---
+title: "CERT-In Guidelines: 6-Hour Incident Reporting Explained"
+description: "CERT-In directions require Indian organisations to report cyber incidents within 6 hours and keep logs for 180 days. Here is who it applies to and how to comply."
+date: "2026-08-25"
+author: "Compli Team"
+readTime: "6 min read"
+---
+
+On 28 April 2022, CERT-In (the Indian Computer Emergency Response Team) issued directions under Section 70B of the IT Act. They came into force on 27 June 2022.
+
+Their best-known rule is short: **report cyber incidents to CERT-In within 6 hours** of noticing them.
+
+That is one of the shortest reporting windows in the world. Most companies cannot meet it without preparing first.
+
+## Who Do the CERT-In Directions Apply To?
+
+The directions apply broadly to:
+
+- Service providers and intermediaries
+- Data centres and body corporates
+- Government organisations
+- Cloud, VPN, VPS and virtual asset service providers
+
+In practice, if you are a company operating in India that runs IT systems, assume they apply to you.
+
+## CERT-In Requirements at a Glance
+
+- **6-hour reporting**: Report listed cyber incidents within 6 hours of noticing them or being told about them
+- **180-day logs**: Enable logs on all ICT systems and keep them for a rolling 180 days, within Indian jurisdiction
+- **Time sync**: Sync system clocks with the NTP servers of NIC or NPL, or with servers traceable to them
+- **Point of contact**: Name a point of contact for CERT-In and share their details
+- **Respond to CERT-In**: Provide information or logs when CERT-In asks, within the time it sets
+- **VPN/cloud records**: VPN, VPS and cloud providers must keep subscriber details for 5 years
+- **Virtual assets**: Exchanges and wallet providers must keep KYC and transaction records for 5 years
+
+## Which Incidents Must Be Reported?
+
+The directions list the incident types that must be reported, including:
+
+- Targeted scanning or probing of critical systems
+- Compromise of critical systems or information
+- Unauthorised access to IT systems or data
+- Website defacement, or malicious code inserted into a website
+- Malware attacks, including ransomware
+- Identity theft, spoofing and phishing attacks
+- DoS and DDoS attacks
+- Attacks on servers, databases, applications and cloud systems
+- Data breaches and data leaks
+- Attacks on IoT devices and payment systems
+- Attacks through malicious mobile apps, fake websites and social media
+
+The list is wide. Commentators have noted it leaves room for interpretation. Many companies choose to report when they are unsure.
+
+## Why 6 Hours Is Hard
+
+Six hours is not long enough to investigate. It is only long enough to **detect, decide and send**. To meet it, three things must already be in place:
+
+1. **Detection.** You need alerts that fire, and someone who sees them. An incident found three weeks later has already missed the window.
+2. **Decision.** A named person must be able to decide "this is reportable" without calling a meeting.
+3. **Reporting path.** The report format, the CERT-In contact address and the internal sign-off must be written down and practised.
+
+## The 180-Day Log Requirement
+
+You must keep logs from all ICT systems for 180 days on a rolling basis, within Indian jurisdiction. In practice:
+
+- Send logs from cloud, identity, endpoint and application systems to one central place
+- Check that the storage region keeps a copy within India
+- Show that logs are complete and haven't been changed
+- Be able to search and export them quickly when CERT-In asks
+
+The DPDP Rules 2025 separately expect logs to be kept for at least a year to detect personal data breaches. Plan for the longer period. See the [DPDP Rules 2025 timeline](/blog/dpdp-rules-2025-compliance-timeline).
+
+## CERT-In vs DPDP Breach Reporting
+
+- **What triggers it**: *CERT-In:* Listed cyber incidents. *DPDP Rules 2025:* Personal data breach.
+- **Who you report to**: *CERT-In:* CERT-In. *DPDP Rules 2025:* Data Protection Board and affected individuals.
+- **Deadline**: *CERT-In:* 6 hours. *DPDP Rules 2025:* Without delay; detailed report within 72 hours.
+- **Penalty basis**: *CERT-In:* IT Act, Section 70B. *DPDP Rules 2025:* DPDP Act, up to ₹200 crore for not notifying.
+
+One ransomware attack can trigger both. Build a single incident runbook that covers both.
+
+## CERT-In Compliance Checklist
+
+- Point of contact named and shared with CERT-In
+- All system clocks synced to NIC/NPL NTP or traceable servers
+- Logs from every ICT system centralised and kept for 180 days or more within India
+- Alerts set up for the listed incident types
+- Reporting decision-maker named, with a backup
+- Report template and sign-off path written down
+- Tabletop exercise held in the last 6 months
+
+## FAQs
+
+**What is the CERT-In incident reporting time?**
+6 hours from noticing the incident or being told about it.
+
+**How long must logs be kept under CERT-In directions?**
+A rolling 180 days, maintained within Indian jurisdiction.
+
+**Does CERT-In apply to private companies?**
+Yes. Body corporates, service providers, intermediaries and data centres are all covered.
+
+**What is the penalty for not complying with CERT-In directions?**
+Non-compliance can lead to action under Section 70B(7) of the IT Act, which allows imprisonment of up to one year, a fine of up to ₹1 lakh, or both.
+
+---
+
+*This article is for general information and is not legal advice. Refer to CERT-In's official directions and FAQs for exact obligations.*

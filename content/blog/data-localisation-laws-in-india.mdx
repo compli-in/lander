@@ -1,0 +1,76 @@
+---
+title: "Data Localisation in India: RBI, DPDP and Sector Rules"
+description: "Does your data have to stay in India? A practical guide to data localisation laws in India: RBI payment data rules, DPDP cross-border transfers, CERT-In and more."
+date: "2026-11-17"
+author: "Compli Team"
+readTime: "6 min read"
+---
+
+"Does our data need to be stored in India?" is one of the first questions enterprise buyers, auditors and investors ask Indian SaaS and fintech companies.
+
+There is no single answer. India has **no general data localisation law**. Instead, different regulators have their own rules. This guide sets them out.
+
+## Data Localisation Rules in India at a Glance
+
+- **RBI payment data storage (April 2018)**: *Who it covers:* Payment system operators and their partners. *What it requires:* All payment system data stored only in India.
+- **DPDP Act, Section 16**: *Who it covers:* All Data Fiduciaries. *What it requires:* Cross-border transfers allowed except to countries the government restricts.
+- **DPDP Rules 2025**: *Who it covers:* Significant Data Fiduciaries. *What it requires:* Some data can be required to stay in India.
+- **CERT-In directions (2022)**: *Who it covers:* Body corporates, service providers. *What it requires:* ICT logs kept for 180 days within Indian jurisdiction.
+- **SEBI cloud framework**: *Who it covers:* SEBI-regulated entities. *What it requires:* Data must stay within India's legal jurisdiction.
+- **IRDAI rules**: *Who it covers:* Insurers. *What it requires:* Policyholder records kept in India.
+- **Government cloud (MeitY)**: *Who it covers:* Government workloads. *What it requires:* Data hosted in empanelled, India-based cloud.
+
+## RBI: Payment Data Must Stay in India
+
+RBI's circular of 6 April 2018 on **Storage of Payment System Data** is India's strictest localisation rule. It requires that:
+
+- All data about payment systems, covering the full transaction details, is stored **only in India**
+- For cross-border transactions, a foreign copy may be kept, but the domestic part must be in India
+- If data is processed abroad, it must be deleted there and brought back to India within one business day or 24 hours
+- System audit reports (SAR) confirm compliance
+
+If you are a payment aggregator, PPI issuer, card network or a vendor handling their payment data, this applies to you through your contracts. We cover fintech-specific issues in [why fintech compliance breaks faster](/blog/why-fintech-compliance-breaks-faster).
+
+## DPDP Act: Transfers Allowed, With Exceptions
+
+Section 16 of the DPDP Act works as a **negative list**. You can transfer personal data outside India unless the government restricts transfers to a particular country.
+
+There are two catches:
+
+1. **Sector rules still apply.** DPDP does not override stricter laws such as RBI's payment data rule.
+2. **Significant Data Fiduciaries** can be required under the DPDP Rules 2025 to keep certain data in India, as a government committee recommends.
+
+See the [DPDP Rules 2025 timeline](/blog/dpdp-rules-2025-compliance-timeline) for when these duties start.
+
+## CERT-In: Logs Within Indian Jurisdiction
+
+CERT-In's 2022 directions require logs from all ICT systems to be kept for 180 days **within Indian jurisdiction**. Companies that host their logs only in a US or EU cloud region should check their setup. See [CERT-In's 6-hour reporting rule](/blog/cert-in-6-hour-incident-reporting).
+
+## SEBI, IRDAI and Others
+
+- **SEBI** requires regulated entities using cloud services to keep data within India's legal jurisdiction. Its cybersecurity framework adds more controls.
+- **IRDAI** requires insurers to keep policyholder records and related data in India.
+- **Government and public sector** workloads usually need MeitY-empanelled cloud providers with data centres in India.
+
+## What This Means for Your Architecture
+
+1. **Classify data by regulator, not just by sensitivity.** Payment data, policyholder data and general personal data follow different rules.
+2. **Pin cloud regions.** Use India regions (for example Mumbai or Hyderabad) for anything covered by a localisation rule, including backups and disaster recovery.
+3. **Watch the hidden copies.** Logs, analytics tools, support tools and AI tools often send data abroad without anyone noticing.
+4. **Write it into vendor contracts.** Name the storage locations of your sub-processors.
+5. **Keep evidence.** Region settings, data flow diagrams and vendor lists are what auditors and buyers will ask for.
+
+## FAQs
+
+**Is data localisation mandatory in India?**
+Not across the board. It is mandatory for some sectors (payments, insurance, some SEBI-regulated data) and for logs under CERT-In.
+
+**Does the DPDP Act require data localisation?**
+Not in general. It allows transfers abroad unless the government restricts a country. Significant Data Fiduciaries may face extra limits.
+
+**Can Indian companies use AWS, Azure or GCP regions outside India?**
+For general personal data, usually yes. For RBI payment data and other localised data, storage must be in India.
+
+---
+
+*This article is for general information and is not legal advice.*
