@@ -15,6 +15,9 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+/** Only the production deploy may be indexed; branch and preview deploys (such as the concept subdomain) stay out of search. */
+const INDEXABLE = process.env.VERCEL_ENV === "production";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://compli.in"),
   title: {
@@ -63,7 +66,7 @@ export const metadata: Metadata = {
     description:
       "A knowledge graph of your company, with AI agents working on it. DPDP Act, CERT-In, ISO 27001 and SOC 2, every answer traced to its proof.",
   },
-  robots: {
+  robots: INDEXABLE ? {
     index: true,
     follow: true,
     googleBot: {
@@ -73,7 +76,7 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
+  } : { index: false, follow: false },
 };
 
 export default function RootLayout({
