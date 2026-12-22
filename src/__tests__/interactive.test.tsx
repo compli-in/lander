@@ -17,7 +17,7 @@ describe("GraphExplorer", () => {
   it("only draws paths between nodes that exist", () => {
     render(<GraphExplorer />);
     // A missing node would throw while computing the curve, so rendering each question is the check.
-    questions.forEach((q) => expect(q.edges.length).toBeGreaterThan(0));
+    questions.forEach((q) => expect(q.trail.length).toBeGreaterThan(1));
   });
 });
 

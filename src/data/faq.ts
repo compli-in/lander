@@ -17,12 +17,13 @@ export const faqs: { question: string; answer: string }[] = [
   },
   {
     question: "Does Compli cover the DPDP Act?",
-    answer: "Yes. Compli is DPDP-first, with native coverage of the DPDP Act and Rules from day one, alongside CERT-In directions.",
+    answer:
+      "Yes. Compli is DPDP-first: the Act and the 2025 Rules are modelled section by section and rule by rule, alongside the CERT-In directions. Most duties of a Data Fiduciary apply from 13 May 2027, and each requirement says when it comes into force.",
   },
   {
     question: "Does Compli support SOC 2 and ISO 27001?",
     answer:
-      "Yes. Both are supported alongside the DPDP Act and CERT-In. One shared set of controls sits under all four, so work done for one framework counts toward the others where they overlap.",
+      "Yes. Both are supported alongside the DPDP Act, CERT-In, RBI's directions for banks and NBFCs, SEBI CSCRF, PCI DSS, GDPR and HIPAA: ten frameworks and 870 requirements in all. One shared set of 190 controls sits under all of them, so work done for one framework counts toward the others where they overlap.",
   },
   {
     question: "Where is data stored?",

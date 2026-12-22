@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Logo } from "./ui";
 
 const LINKS = [
   { href: "/#story", label: "Story" },
@@ -11,19 +12,18 @@ const LINKS = [
   { href: "/blog", label: "Blog" },
 ];
 
-/** Fixed top bar. Links sit in the bar on wide screens and behind a menu button on narrow ones. */
+/** Clean warm-paper sticky top bar, zero clutter. */
 export function TopNav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const h = () => setScrolled(window.scrollY > 40);
+    const h = () => setScrolled(window.scrollY > 16);
     h();
     window.addEventListener("scroll", h, { passive: true });
     return () => window.removeEventListener("scroll", h);
   }, []);
 
-  // Escape closes the menu, as it would a dialog.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -33,30 +33,36 @@ export function TopNav() {
 
   return (
     <nav
-      className={`fixed inset-x-0 top-0 z-50 transition-colors ${
-        scrolled || open ? "border-b border-[color:var(--border)] bg-[color:var(--bg)]/90 backdrop-blur" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
+        scrolled || open
+          ? "border-[#d6cebf] bg-[#f5f2ea]/92 backdrop-blur-md"
+          : "border-transparent bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 text-sm">
-        <Link href="/" className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-[color:var(--text)]">
-          <svg width="22" height="22" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="6" y="10" width="28" height="5" rx="2.5" fill="#26262b" />
-            <rect x="6" y="10" width="22" height="5" rx="2.5" fill="#0EA5E9" />
-            <rect x="6" y="18" width="28" height="5" rx="2.5" fill="#26262b" />
-            <rect x="6" y="18" width="26" height="5" rx="2.5" fill="#0EA5E9" opacity="0.7" />
-            <rect x="6" y="26" width="28" height="5" rx="2.5" fill="#26262b" />
-            <rect x="6" y="26" width="18" height="5" rx="2.5" fill="#0EA5E9" opacity="0.45" />
-          </svg>
-          compli.in
+      <div className="mx-auto flex h-15 max-w-6xl items-center justify-between gap-2 px-4 text-sm sm:h-16 sm:px-6">
+        <Link href="/" aria-label="compli.in home" className="flex shrink-0 items-center">
+          <Logo className="h-[30px] w-[126px] sm:h-[34px] sm:w-[143px]" />
         </Link>
-        <div className="flex items-center gap-3 text-[color:var(--text-dim)] md:gap-7">
+
+        <div className="hidden items-center gap-6 md:flex">
           {LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className="hidden transition-colors hover:text-[color:var(--text)] md:inline">
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-[13.5px] font-normal text-[#5c5850] transition-colors hover:text-[#15140f]"
+            >
               {link.label}
             </Link>
           ))}
-          <Link href="/#early-access" className="whitespace-nowrap rounded-full bg-[color:var(--text)] px-3.5 py-1.5 font-medium text-[color:var(--bg)]">
-            Request Early Access
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2">
+          <Link
+            href="/#early-access"
+            className="whitespace-nowrap rounded-lg bg-[#15140f] px-3 py-1.5 text-[12.5px] font-medium text-white transition hover:bg-[#2a2723] sm:px-4 sm:py-2 sm:text-[13px]"
+          >
+            <span className="sm:hidden">Early Access</span>
+            <span className="hidden sm:inline">Request Early Access</span>
           </Link>
           <button
             type="button"
@@ -64,7 +70,7 @@ export function TopNav() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[color:var(--hair-strong)] text-[color:var(--text)] md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#d6cebf] bg-white text-[#15140f] md:hidden"
           >
             <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden="true">
               {open ? (
@@ -78,10 +84,14 @@ export function TopNav() {
       </div>
 
       {open && (
-        <ul id="mobile-menu" className="border-t border-[color:var(--hair)] px-6 py-2 md:hidden">
+        <ul id="mobile-menu" className="border-t border-[#d6cebf] bg-[#f5f2ea] px-4 py-2 shadow-lg md:hidden">
           {LINKS.map((link) => (
-            <li key={link.href} className="border-b border-[color:var(--hair)] last:border-0">
-              <Link href={link.href} onClick={() => setOpen(false)} className="block py-3.5 text-base text-[color:var(--text)]">
+            <li key={link.href} className="border-b border-[#d6cebf] last:border-0">
+              <Link
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="flex min-h-[44px] items-center text-[15px] font-medium text-[#15140f]"
+              >
                 {link.label}
               </Link>
             </li>

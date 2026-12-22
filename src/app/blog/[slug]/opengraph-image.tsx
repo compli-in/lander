@@ -56,7 +56,7 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
             >
               <path
                 d="M11 14V10a5 5 0 0 1 10 0v4"
-                stroke="#0EA5E9"
+                stroke="#3a36db"
                 strokeWidth="2.5"
                 strokeLinecap="round"
               />
@@ -67,7 +67,7 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
                 height="14"
                 rx="3"
                 fill="rgba(14,165,233,0.15)"
-                stroke="#0EA5E9"
+                stroke="#3a36db"
                 strokeWidth="2"
               />
               <path

@@ -2,178 +2,131 @@ import { ReactNode } from "react";
 import { GraphExplorer } from "./GraphExplorer";
 import { Heading, Reveal } from "./ui";
 
-const COS = Math.cos(Math.PI / 6);
-const SIN = Math.sin(Math.PI / 6);
-
-/** Projects a point in 3D onto the page, isometric, centred in a 240 by 200 drawing. */
-function iso(x: number, y: number, z: number): string {
-  return `${(120 + (x - y) * COS).toFixed(1)},${(118 + (x + y) * SIN - z).toFixed(1)}`;
-}
-
-/** A flat square of side `size` at height `z`. */
-function plane(size: number, z: number): string {
-  const h = size / 2;
-  return [iso(-h, -h, z), iso(h, -h, z), iso(h, h, z), iso(-h, h, z)].join(" ");
-}
-
-const STROKE = { fill: "none", stroke: "currentColor", strokeWidth: 1, strokeLinejoin: "round" as const };
-
-function Figure({ children }: { children: ReactNode }) {
-  return (
-    <svg viewBox="0 0 240 200" className="h-44 w-full text-white/55" aria-hidden="true">
-      {children}
-    </svg>
-  );
-}
-
-/** Many thin strata: everything that was ever known, in order. */
 function LakeFigure() {
+  const rows = [["AWS · ap-south-1", "02:10"], ["GitHub · org repos", "02:10"], ["Policy v3 · §3.2", "signed"], ["Zoho People · HR", "synced"]];
   return (
-    <Figure>
-      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-        <polygon key={i} points={plane(120, i * 11 - 26)} {...STROKE} strokeOpacity={0.3 + i * 0.1} fill="#0a0a0b" fillOpacity="0.85" />
+    <div className="flex flex-col gap-1.5">
+      {rows.map(([name, meta], i) => (
+        <div key={name} className="flex justify-between gap-2.5 rounded-lg border border-[#d6cebf] bg-[#fffdf8] px-3 py-2 shadow-[0_1px_0_#e4ddcf]" style={{ marginLeft: i * 8 }}>
+          <span className="truncate text-[14px] font-medium">{name}</span>
+          <span className="font-mono text-[12px] text-[#5c5850]">{meta}</span>
+        </div>
       ))}
-      <polygon points={plane(120, 40)} fill="var(--accent)" fillOpacity="0.12" stroke="var(--accent)" strokeWidth="1" />
-    </Figure>
+    </div>
   );
 }
 
-/** A lattice of typed cells. */
 function OntologyFigure() {
-  const cells: ReactNode[] = [];
-  for (let a = -1; a <= 1; a++) {
-    for (let b = -1; b <= 1; b++) {
-      const cx = a * 44;
-      const cy = b * 44;
-      const tall = (a + b) % 2 === 0;
-      const z = tall ? 26 : 0;
-      const h = 15;
-      cells.push(
-        <g key={`${a}${b}`}>
-          {tall && [[-h, h], [h, h], [h, -h]].map(([x, y], i) => <polyline key={i} points={`${iso(cx + x, cy + y, 0)} ${iso(cx + x, cy + y, z)}`} {...STROKE} strokeOpacity="0.5" />)}
-          <polygon
-            points={[iso(cx - h, cy - h, z), iso(cx + h, cy - h, z), iso(cx + h, cy + h, z), iso(cx - h, cy + h, z)].join(" ")}
-            {...STROKE}
-            fill={a === 0 && b === 0 ? "var(--accent)" : "#0a0a0b"}
-            fillOpacity={a === 0 && b === 0 ? 0.14 : 0.9}
-            stroke={a === 0 && b === 0 ? "var(--accent)" : "currentColor"}
-          />
-        </g>
-      );
-    }
-  }
   return (
-    <Figure>
-      <polygon points={plane(170, 0)} {...STROKE} strokeOpacity="0.25" strokeDasharray="2 4" />
-      {cells}
-    </Figure>
+    <div>
+      <div className="grid grid-cols-2 gap-1.5">
+        {["DPDP Act", "CERT-In", "ISO 27001", "SOC 2"].map((f) => (
+          <span key={f} className="rounded-lg border border-[#15140f] px-2 py-[7px] text-center font-mono text-[12px] font-medium">{f}</span>
+        ))}
+      </div>
+      <div className="mx-auto h-5 w-px bg-[#15140f]" aria-hidden="true" />
+      <div className="rounded-lg bg-[#15140f] px-3 py-2.5 text-center text-[#f5f2ea]">
+        <p className="font-mono text-[11px] text-[#8f8cf5]">ONE SHARED CONTROL</p>
+        <p className="mt-0.5 text-[14px] font-medium">Fix once, all four move</p>
+      </div>
+    </div>
   );
 }
 
-/** Nodes raised off a plane and joined up. */
 function GraphFigure() {
-  const nodes: [number, number, number][] = [[-50, -40, 30], [10, -55, 52], [55, -10, 24], [-20, 5, 62], [40, 45, 44], [-55, 40, 20], [0, 55, 34]];
-  const edges: [number, number][] = [[0, 1], [1, 2], [0, 3], [1, 3], [3, 4], [2, 4], [3, 5], [4, 6], [5, 6]];
+  const hops: [string, string, boolean?][] = [["LAW", "DPDP §8(5)"], ["RULE", "Policy §3.2"], ["ASSET", "analytics-replica", true], ["OWNER", "Priya N."]];
   return (
-    <Figure>
-      <polygon points={plane(170, 0)} {...STROKE} strokeOpacity="0.25" />
-      {nodes.map(([x, y, z], i) => (
-        <polyline key={i} points={`${iso(x, y, 0)} ${iso(x, y, z)}`} {...STROKE} strokeOpacity="0.25" strokeDasharray="2 3" />
+    <div className="flex flex-col">
+      {hops.map(([kind, title, fail], i) => (
+        <div key={kind}>
+          {i > 0 && <div className={`ml-5 h-2.5 w-px ${fail ? "bg-[#c4321a]" : "bg-[#15140f]"}`} aria-hidden="true" />}
+          <div className={`flex items-baseline justify-between gap-2.5 rounded-lg border px-3 py-[7px] ${fail ? "border-[#c4321a] bg-[#fff3ee]" : "border-[#d6cebf] bg-[#fffdf8]"}`}>
+            <span className="text-[14px] font-medium">{title}</span>
+            <span className={`font-mono text-[11px] ${fail ? "text-[#a32812]" : "text-[#5c5850]"}`}>{kind}</span>
+          </div>
+        </div>
       ))}
-      {edges.map(([a, b], i) => {
-        const hot = (a === 1 && b === 3) || (a === 3 && b === 4);
-        return <polyline key={i} points={`${iso(...nodes[a])} ${iso(...nodes[b])}`} {...STROKE} stroke={hot ? "var(--accent)" : "currentColor"} strokeOpacity={hot ? 1 : 0.6} />;
-      })}
-      {nodes.map((n, i) => {
-        const [x, y] = iso(...n).split(",").map(Number);
-        const hot = i === 1 || i === 3 || i === 4;
-        return <circle key={i} cx={x} cy={y} r="3.4" fill={hot ? "var(--accent)" : "#0a0a0b"} stroke={hot ? "var(--accent)" : "currentColor"} />;
-      })}
-    </Figure>
+    </div>
   );
 }
 
-/** Five agents around the graph, each on its own track. */
 function AgentsFigure() {
-  const ring = (r: number, z: number) => Array.from({ length: 49 }, (_, i) => iso(Math.cos((i / 48) * Math.PI * 2) * r, Math.sin((i / 48) * Math.PI * 2) * r, z)).join(" ");
+  const glyphs = [["100%", "70%", "40%"], ["40%", "100%", "70%"], ["70%", "40%", "100%"], ["100%", "100%", "55%"], ["55%", "85%", "85%"]];
   return (
-    <Figure>
-      <polyline points={ring(86, 0)} {...STROKE} strokeOpacity="0.3" />
-      <polyline points={ring(56, 0)} {...STROKE} strokeOpacity="0.2" strokeDasharray="2 4" />
-      <polygon points={plane(40, 0)} {...STROKE} />
-      <polygon points={plane(40, 14)} {...STROKE} fill="#0a0a0b" />
-      {[0, 1, 2, 3, 4].map((i) => {
-        const a = (i / 5) * Math.PI * 2 + 0.5;
-        const x = Math.cos(a) * 86;
-        const y = Math.sin(a) * 86;
-        const h = 7;
-        return (
-          <g key={i}>
-            <polyline points={`${iso(x, y, 0)} ${iso(x, y, 22)}`} {...STROKE} strokeOpacity="0.4" />
-            <polygon points={[iso(x - h, y - h, 22), iso(x + h, y - h, 22), iso(x + h, y + h, 22), iso(x - h, y + h, 22)].join(" ")} fill="var(--accent)" fillOpacity={i === 0 ? 0.9 : 0.14} stroke="var(--accent)" strokeWidth="1" />
-          </g>
-        );
-      })}
-    </Figure>
+    <div>
+      <div className="flex gap-3" aria-hidden="true">
+        {glyphs.map((bars, i) => (
+          <div key={i} className="flex flex-1 flex-col gap-[5px]">
+            {bars.map((w, j) => (
+              <div key={j} className="h-[5px] rounded-full bg-[#3a36db]" style={{ width: w }} />
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="mt-2.5 flex justify-between font-mono text-[11px] text-[#5c5850]">
+        {["scan", "find", "fix", "policy", "proof"].map((l) => <span key={l}>{l}</span>)}
+      </div>
+      <p className="mt-[18px] inline-block -rotate-3 rounded-full border-[1.5px] border-[#3a36db] px-3.5 py-2 text-[14px] font-medium text-[#3a36db]">Approved by Priya N.</p>
+    </div>
   );
 }
 
-const LAYERS = [
-  {
-    fig: "Fig 2.1",
-    name: "Context lake",
-    figure: <LakeFigure />,
-    body: "Scans, spreadsheets, policies, evidence files and people's answers all land here. Each fact keeps its source and its date, and nothing is overwritten.",
-    stat: "Any past date can be replayed",
-  },
-  {
-    fig: "Fig 2.2",
-    name: "Ontology",
-    figure: <OntologyFigure />,
-    body: "A typed model of what compliance is made of: 120 kinds of asset, 89 kinds of fact, and how regulations, controls and rules relate. Indian regulation is modelled first.",
-    stat: "172 requirements · 101 shared controls",
-  },
-  {
-    fig: "Fig 2.3",
-    name: "Knowledge graph",
-    figure: <GraphFigure />,
-    body: "Your company, connected: regulation to requirement to control to rule to system to fact to owner. Every status is a path you can walk in three clicks.",
-    stat: "Pass, fail or no data. Never a guess",
-  },
-  {
-    fig: "Fig 2.4",
-    name: "Agents",
-    figure: <AgentsFigure />,
-    body: "Five agents read the graph around the clock and propose the next step as a typed action with its reasoning. A named person approves.",
-    stat: "Approve in the app or in Slack",
-  },
+const LAYERS: { fig: string; name: string; body: string; stat: string; figure: ReactNode; tint?: boolean }[] = [
+  { fig: "02.1", name: "Context lake", body: "Every fact keeps its source and its timestamp.", stat: "REPLAY ANY DATE", figure: <LakeFigure /> },
+  { fig: "02.2", name: "Ontology", body: "One typed model for DPDP, CERT-In, ISO 27001 and SOC 2.", stat: "SHARED CONTROLS", figure: <OntologyFigure />, tint: true },
+  { fig: "02.3", name: "Knowledge graph", body: "Law to rule to asset to owner, in one trail.", stat: "THREE-CLICK TRACE", figure: <GraphFigure /> },
+  { fig: "02.4", name: "Agents", body: "Five agents watch and propose. A person signs.", stat: "HUMAN APPROVAL", figure: <AgentsFigure /> },
 ];
 
-/** The platform: the graph you can question, then the four layers it stands on. */
+const MCP_ROWS = [["asset", "analytics-replica · us-east-1"], ["rule", "Policy §3.2 · personal data stays in India"], ["source", "AWS scan · 02:10 · read-only"], ["affects", "DPDP Act · ISO 27001 · SOC 2"]];
+const MCP_TAGS = ["read-only", "identifiers masked", "bring your own model", "typed actions only"];
+
+/** The platform: what it knows (lake, ontology, graph), who acts on it (agents), and how you ask it (trail, MCP). */
 export function Platform() {
   return (
-    <section id="platform" className="relative border-t border-[color:var(--hair)] bg-[color:var(--bg-deep)] px-6 py-28 text-[color:var(--text)]">
+    <section id="platform" className="border-t border-[#d6cebf] bg-[#f5f2ea] px-4 py-18 text-[#15140f] sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
-        <Heading index="02" label="The platform" title={<>Agents are only as good as <em>what they know.</em></>}>
-          A language model on its own guesses. So we built the knowing first: a knowledge graph of your company that an agent
-          can question, and that can show its working. Ask it something.
-        </Heading>
+        <Heading index="02" label="The platform" title={<>Agents are only as good as <em>what they know.</em></>} />
 
-        <Reveal>
-          <GraphExplorer />
-        </Reveal>
-
-        <div className="mt-20 grid gap-px overflow-hidden rounded-2xl border border-[color:var(--hair)] bg-[color:var(--hair)] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {LAYERS.map((layer, i) => (
-            <Reveal key={layer.name} delay={i * 0.08} className="flex flex-col bg-[color:var(--bg-deep)] p-6">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[color:var(--text-muted)]">{layer.fig}</p>
-              {layer.figure}
-              <h3 className="mt-2 text-[17px] font-medium text-[color:var(--text)]">{layer.name}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-[color:var(--text-dim)]">{layer.body}</p>
-              <p className="mt-5 border-t border-[color:var(--hair)] pt-4 text-[12.5px] text-[color:var(--text-muted)]">{layer.stat}</p>
+            <Reveal key={layer.name} delay={i * 0.04} className={`flex flex-col rounded-2xl border p-7 ${layer.tint ? "border-[#e9e6fb] bg-[#e9e6fb]" : "border-[#d6cebf] bg-[#fffdf8]"}`}>
+              <p className="font-mono text-[12px] text-[#5c5850]">{layer.fig}</p>
+              <div className="mt-3 flex h-44 flex-col justify-center">{layer.figure}</div>
+              <h3 className="mt-4 text-[26px] font-medium leading-[1.1] tracking-[-0.025em]">{layer.name}</h3>
+              <p className="mt-2 flex-1 text-[16px] leading-snug text-[#5c5850]">{layer.body}</p>
+              <p className="mt-5 border-t border-[#e4ddcf] pt-3.5 font-mono text-[12px] text-[#3a36db]">{layer.stat}</p>
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="mt-5">
+          <GraphExplorer />
+        </Reveal>
+
+        <Reveal className="mt-5 flex flex-wrap items-center gap-8 rounded-2xl bg-[#15140f] px-6 py-8 text-[#f5f2ea] sm:px-9">
+          <div className="min-w-0 flex-[1_1_320px]">
+            <p className="font-mono text-[12px] text-[#8f8cf5]">02.5</p>
+            <h3 className="mt-2 text-[28px] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[34px]">Ask it from the tools you already use.</h3>
+            <p className="mt-2.5 max-w-[420px] text-[16px] leading-snug text-[#bdb7a9]">A read-only MCP server puts the same graph inside Claude and Cursor.</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {MCP_TAGS.map((tag) => (
+                <span key={tag} className="rounded-full border border-[#5c5850] px-2.5 py-1.5 font-mono text-[12px] text-[#bdb7a9]">{tag}</span>
+              ))}
+            </div>
+          </div>
+          <div className="min-w-0 flex-[1_1_420px] overflow-x-auto rounded-xl border border-[#38352d] bg-[#1f1d18] p-5 font-mono text-[13px] leading-[1.7] sm:text-[14px]">
+            <p className="text-[#8f8cf5]">› why is DPDP §8(5) failing?</p>
+            <dl className="mt-2">
+              {MCP_ROWS.map(([k, v]) => (
+                <div key={k} className="flex gap-3">
+                  <dt className="w-16 shrink-0 text-[#bdb7a9]">{k}</dt>
+                  <dd className="min-w-0">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

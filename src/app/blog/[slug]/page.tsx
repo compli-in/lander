@@ -144,7 +144,7 @@ export default async function BlogPostPage({ params }: Props) {
             </p>
           </header>
 
-          <div className="prose prose-invert prose-lg max-w-none prose-headings:font-semibold prose-headings:text-[color:var(--text)] prose-p:text-[color:var(--text-dim)] prose-li:text-[color:var(--text-dim)] prose-strong:text-[color:var(--text)] prose-a:text-[color:var(--accent)] prose-a:no-underline hover:prose-a:underline prose-code:text-[color:var(--accent)] prose-code:bg-[color:var(--bg-card)] prose-pre:bg-[color:var(--bg-card)] prose-pre:border prose-pre:border-[color:var(--border)] prose-blockquote:text-[color:var(--text-dim)] prose-blockquote:border-[color:var(--accent)]">
+          <div className="prose prose-lg max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-[color:var(--text)] prose-p:text-[color:var(--text-dim)] prose-li:text-[color:var(--text-dim)] prose-strong:text-[color:var(--text)] prose-a:text-[color:var(--accent)] prose-a:no-underline hover:prose-a:underline prose-code:text-[color:var(--text)] prose-code:bg-zinc-100 prose-pre:bg-[#09090b] prose-pre:text-zinc-100 prose-pre:border prose-pre:border-zinc-800 prose-blockquote:text-[color:var(--text-dim)] prose-blockquote:border-[color:var(--accent)]">
             <MDXRemote source={post.content} />
           </div>
         </article>
