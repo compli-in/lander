@@ -1,6 +1,9 @@
 import { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blog';
 
+// Re-render hourly so scheduled posts appear on their date without a redeploy.
+export const revalidate = 3600;
+
 const BASE_URL = 'https://compli.in';
 
 export default function sitemap(): MetadataRoute.Sitemap {

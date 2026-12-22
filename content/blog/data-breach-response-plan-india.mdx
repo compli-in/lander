@@ -1,0 +1,104 @@
+---
+title: "Data Breach Response Plan for India: CERT-In and DPDP"
+description: "Build a data breach response plan that meets India's deadlines: CERT-In's 6-hour report, DPDP's 72-hour Board report, notice to affected people and sector regulators."
+date: "2026-12-31"
+author: "Compli Team"
+readTime: "7 min read"
+---
+
+When a breach happens in India, the clock starts immediately. **CERT-In wants a report within 6 hours.** The **Data Protection Board** wants a detailed report within **72 hours**. Your sector regulator may have its own deadline, and affected people must be told without delay.
+
+You can't work all this out during an incident. This guide shows how to build a breach response plan that meets Indian deadlines.
+
+## Indian Breach Reporting Deadlines
+
+- **CERT-In**: report listed cyber incidents within **6 hours** of noticing them. See [CERT-In's 6-hour rule](/blog/cert-in-6-hour-incident-reporting).
+- **Data Protection Board (DPDP)**: report a personal data breach **without delay**, then send a detailed report within **72 hours**. See the [DPDP Rules 2025 timeline](/blog/dpdp-rules-2025-compliance-timeline).
+- **Affected Data Principals (DPDP)**: tell them **without delay**, in plain language, what happened, the likely impact, what you are doing and what they can do.
+- **Sector regulators**: RBI, SEBI and IRDAI have their own reporting duties for regulated entities. See [SEBI CSCRF](/blog/sebi-cscrf-cybersecurity-framework) and the [RBI IT Governance Master Direction](/blog/rbi-it-governance-master-direction).
+- **Customers under contract**: your B2B contracts may promise notice within a set time.
+
+One ransomware attack can trigger every one of these.
+
+## The Breach Response Plan
+
+### 1. Roles: decide before the incident
+
+- **Incident lead**: runs the response and makes decisions
+- **Technical lead**: investigates, contains and recovers
+- **Reporting owner**: decides what is reportable and sends the CERT-In and DPDP reports
+- **Legal and privacy lead** (often the DPO; see [Data Protection Officer under DPDP](/blog/data-protection-officer-dpdp-act))
+- **Communications lead**: handles notices to individuals, customers and the press
+- **Executive sponsor**: approves major decisions
+
+Name a backup for every role. Incidents don't wait for office hours.
+
+### 2. Detection
+
+You can't meet a 6-hour deadline for something you haven't noticed. You need:
+
+- Centralised logs, kept for at least 180 days in India for CERT-In, and a year for DPDP
+- Alerts for the incident types CERT-In lists
+- A clear way for staff, vendors and customers to report suspected incidents
+
+### 3. Triage: first hour
+
+- Confirm what happened, what systems are affected and whether personal data is involved
+- Start an **incident log** with timestamps for everything
+- Decide if the incident is **CERT-In reportable** and if it is a **personal data breach** under DPDP
+
+### 4. Report to CERT-In: within 6 hours
+
+- Use CERT-In's reporting format
+- Report what you know. You can send updates later
+- Record when and how you reported
+
+### 5. Contain and investigate
+
+- Isolate affected systems, revoke compromised credentials, block attacker access
+- Preserve evidence and logs
+- Work out the cause, the data involved and the people affected
+
+### 6. Notify affected people and the Board
+
+- Tell affected people **without delay**: what happened, the likely consequences, what you are doing, what they should do, and who to contact
+- Notify the Data Protection Board without delay, then send the **detailed report within 72 hours**: facts, cause, impact, actions taken, findings and the notices sent
+
+### 7. Recover
+
+- Restore from clean backups
+- Fix the root cause
+- Check that the attacker is out before going back to normal
+
+### 8. Review
+
+- Hold a post-incident review within two weeks
+- Update controls, the plan and training
+- Keep the records. Regulators may ask for them later
+
+## Vendor Breaches
+
+Many breaches start at vendors. Your contracts must require vendors to notify you fast enough for **your** deadlines, ideally within a few hours. See [vendor risk management in India](/blog/vendor-risk-management-india).
+
+## Practise It
+
+Run a **tabletop exercise** at least twice a year. Walk through a realistic scenario, such as ransomware on a production database, and time each step against the 6-hour and 72-hour deadlines. Most teams find their gaps the first time they try.
+
+## Penalties for Getting It Wrong
+
+Failing to report a personal data breach to the Board or to affected people can cost up to **₹200 crore** under the DPDP Act. Failing to take reasonable security safeguards can cost up to **₹250 crore**. See [DPDP Act penalties](/blog/dpdp-act-penalties).
+
+## FAQs
+
+**How soon must a breach be reported in India?**
+Within 6 hours to CERT-In for listed cyber incidents. For personal data breaches under DPDP: without delay to the Board and affected people, with a detailed Board report within 72 hours.
+
+**Do we need to tell affected individuals?**
+Yes. Under DPDP, every personal data breach must be reported to affected Data Principals without delay.
+
+**Is there a minimum size for reporting a breach under DPDP?**
+No. Unlike GDPR, DPDP has no risk threshold. Every personal data breach must be reported.
+
+---
+
+*This article is for general information and is not legal advice.*
