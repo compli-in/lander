@@ -5,7 +5,16 @@ import { motion, useReducedMotion } from "motion/react";
 import { EASE, Seal } from "./ui";
 
 const SCORES: [string, number][] = [["DPDP Act", 61], ["CERT-In", 74], ["ISO 27001", 52], ["SOC 2", 49]];
-const STEPS = ["Snapshot the replica", "Restore in ap-south-1", "Repoint the analytics reader", "Retire the us-east-1 copy"];
+const STEPS = ["Copy the database", "Set it up in Mumbai", "Point the app to the new copy", "Delete the US copy"];
+
+function StepLabel({ n, title }: { n: string; title: string }) {
+  return (
+    <p className="mb-3 flex items-center gap-2.5 text-[16px] font-medium tracking-[-0.01em]">
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#3a36db] font-mono text-[13px] text-white">{n}</span>
+      {title}
+    </p>
+  );
+}
 
 /** Hero: the headline, then one gap traced, the decision waiting for a named person, and the proof it leaves. */
 export function Hero() {
@@ -23,61 +32,70 @@ export function Hero() {
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <div className="text-center">
-          <motion.h1 {...enter(0)} className="text-balance text-[40px] font-medium leading-[1.02] tracking-[-0.04em] text-[#15140f] sm:text-[64px] lg:text-[82px]">
-            Compliance that runs itself.
-            <br />
+          <motion.p {...enter(0)} className="mb-5 font-mono text-[12px] uppercase tracking-[0.08em] text-[#5c5850] sm:text-[13px]">
+            Data protection and security compliance for Indian companies
+          </motion.p>
+          <motion.h1 {...enter(0)} className="text-balance mx-auto max-w-[1000px] text-[38px] font-medium leading-[1.04] tracking-[-0.04em] text-[#15140f] sm:text-[58px] lg:text-[72px]">
+            Stay compliant with India’s data laws,{" "}
             <span className="relative inline-block text-[#3a36db]">
-              You approve.
+              without the paperwork.
               <svg aria-hidden="true" viewBox="0 0 400 18" preserveAspectRatio="none" className="absolute -bottom-[0.16em] left-[-2%] h-[0.2em] w-[104%]">
                 <path d="M3 12 C 90 3, 210 3, 396 9" fill="none" stroke="#3a36db" strokeWidth="3" strokeLinecap="round" />
               </svg>
             </span>
           </motion.h1>
-          <motion.p {...enter(0.08)} className="mx-auto mt-8 max-w-[600px] text-[17px] leading-normal text-[#5c5850] sm:text-[19px]">
-            Compli connects your cloud, code, HR and policies into one living graph. Five AI agents find gaps, draft fixes, and keep proof ready for any date.
+          <motion.p {...enter(0.08)} className="mx-auto mt-8 max-w-[640px] text-[17px] leading-normal text-[#5c5850] sm:text-[19px]">
+            Compli connects to the tools your company already uses and checks them every day. When something needs fixing, it explains the problem in plain words and prepares the fix for you to approve.
           </motion.p>
           <motion.div {...enter(0.14)} className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="#early-access" className="inline-flex min-h-[48px] items-center rounded-lg bg-[#3a36db] px-6 text-[15px] font-medium text-white transition hover:bg-[#2f2bb8]">
               Request early access
             </Link>
             <Link href="#story" className="inline-flex min-h-[48px] items-center rounded-lg border border-[#15140f] px-6 text-[15px] font-medium text-[#15140f] transition hover:bg-[#fffdf8]">
-              See one night
+              See an example
             </Link>
           </motion.div>
+          <motion.ul {...enter(0.18)} className="mt-7 flex flex-wrap justify-center gap-2" aria-label="Standards covered">
+            {["DPDP Act", "CERT-In", "ISO 27001", "SOC 2"].map((f) => (
+              <li key={f} className="rounded-full border border-[#d6cebf] bg-[#fffdf8] px-3.5 py-1.5 text-[14px] font-medium">{f}</li>
+            ))}
+          </motion.ul>
         </div>
 
-        <motion.div {...enter(0.22)} className="mt-16 flex flex-col items-center gap-6 pb-24 lg:mt-[88px] lg:flex-row lg:items-center lg:justify-center lg:gap-0">
+        <motion.div {...enter(0.22)} className="mt-16 flex flex-col items-center gap-6 pb-24 lg:mt-[88px] lg:flex-row lg:items-start lg:justify-center lg:gap-0">
           {/* The trace */}
           <div className="w-full max-w-[420px] lg:max-w-[290px] lg:flex-1">
-            <p className="mb-3 text-[13px] text-[#5c5850]">Found at 02:10, traced in a minute</p>
+            <StepLabel n="1" title="We spot the problem" />
             <div className="rounded-[10px] border border-[#d6cebf] bg-[#fffdf8] px-4 py-3.5 shadow-[0_1px_0_#e4ddcf]">
-              <p className="font-mono text-[12px] text-[#5c5850]">LAW</p>
-              <p className="mt-0.5 text-[17px] font-medium">DPDP Act §8(5)</p>
-              <p className="text-[14px] text-[#5c5850]">Reasonable safeguards</p>
+              <p className="font-mono text-[12px] text-[#5c5850]">THE LAW SAYS</p>
+              <p className="mt-0.5 text-[17px] font-medium">Keep customer data safe</p>
+              <p className="text-[14px] text-[#5c5850]">DPDP Act §8(5)</p>
             </div>
             <div className="ml-7 h-[22px] w-px bg-[#15140f]" aria-hidden="true" />
             <div className="rounded-[10px] border border-[#d6cebf] bg-[#fffdf8] px-4 py-3.5 shadow-[0_1px_0_#e4ddcf]">
-              <p className="font-mono text-[12px] text-[#5c5850]">YOUR POLICY §3.2</p>
-              <p className="mt-0.5 text-[17px] font-medium">“Personal data is stored only within India.”</p>
+              <p className="font-mono text-[12px] text-[#5c5850]">YOUR POLICY SAYS</p>
+              <p className="mt-0.5 text-[17px] font-medium">“Customer data stays in India.”</p>
             </div>
             <div className="ml-7 h-[22px] w-px bg-[#c4321a]" aria-hidden="true" />
             <div className="rounded-[10px] border border-[#c4321a] bg-[#fff3ee] px-4 py-3.5">
-              <p className="font-mono text-[12px] text-[#a32812]">REALITY · AWS SCAN</p>
-              <p className="mt-1 font-mono text-[16px] font-medium">analytics-replica</p>
-              <p className="font-mono text-[14px] text-[#a32812]">region = us-east-1</p>
+              <p className="font-mono text-[12px] text-[#a32812]">WHAT WE FOUND</p>
+              <p className="mt-0.5 text-[17px] font-medium">One database is in the US</p>
+              <p className="font-mono text-[13px] text-[#a32812]">analytics-replica · us-east-1</p>
             </div>
           </div>
 
-          <div className="hidden h-px w-14 shrink-0 bg-[#15140f] lg:block" aria-hidden="true" />
+          <div className="mt-[150px] hidden h-px w-10 shrink-0 bg-[#15140f] lg:block" aria-hidden="true" />
 
           {/* The decision */}
-          <div className="hard-shadow relative w-full max-w-[500px] rounded-[14px] border border-[#15140f] bg-[#fffdf8] p-7 lg:flex-[1.6]">
+          <div className="w-full max-w-[500px] lg:flex-[1.6]">
+          <StepLabel n="2" title="We prepare the fix for you to approve" />
+          <div className="hard-shadow relative rounded-[14px] border border-[#15140f] bg-[#fffdf8] p-7">
             <div className="flex items-center justify-between gap-3 text-[13px] text-[#5c5850]">
-              <span>Your decision</span>
+              <span>Waiting for your decision</span>
               <span className="font-mono">1 of 3</span>
             </div>
-            <p className="mt-4 text-[26px] font-medium leading-[1.12] tracking-[-0.025em] sm:text-[30px]">Move analytics-replica to Mumbai</p>
-            <p className="mt-3 text-[16px] leading-normal text-[#5c5850]">Drafted by the Remediation agent. Four steps, with the reasoning for each. Nothing changes until a named person signs.</p>
+            <p className="mt-4 text-[26px] font-medium leading-[1.12] tracking-[-0.025em] sm:text-[30px]">Move the database to Mumbai</p>
+            <p className="mt-3 text-[16px] leading-normal text-[#5c5850]">Our AI drafted these four steps, and nothing changes until someone on your team approves.</p>
             <ol className="mt-5 flex flex-col gap-2 border-t border-[#e4ddcf] pt-4 text-[15px]">
               {STEPS.map((step, i) => (
                 <li key={step} className="flex gap-3">
@@ -92,15 +110,18 @@ export function Hero() {
             </div>
             <Seal id="hero-seal" label="Approved by Priya N., 02:14 IST" ring="APPROVED BY A NAMED PERSON · NEVER BY AN AGENT ·" name="Priya N." line="02:14 IST" className="absolute -bottom-10 -right-3 h-[130px] w-[130px] sm:-bottom-12 sm:-right-12 sm:h-[150px] sm:w-[150px]" />
           </div>
+          </div>
 
-          <div className="hidden h-px w-14 shrink-0 bg-[#15140f] lg:block" aria-hidden="true" />
+          <div className="mt-[150px] hidden h-px w-10 shrink-0 bg-[#15140f] lg:block" aria-hidden="true" />
 
           {/* The proof */}
-          <div className="relative mt-8 w-full max-w-[420px] pt-3 lg:mt-0 lg:max-w-[290px] lg:flex-1">
+          <div className="mt-8 w-full max-w-[420px] lg:mt-0 lg:max-w-[290px] lg:flex-1">
+          <StepLabel n="3" title="Your auditor gets the proof" />
+          <div className="relative pt-3">
             <div className="absolute inset-[0_6px_12px_10px] rotate-[4deg] rounded-[10px] border border-[#d6cebf] bg-[#fffdf8]" aria-hidden="true" />
             <div className="absolute inset-[6px_2px_6px_4px] -rotate-[2.5deg] rounded-[10px] border border-[#d6cebf] bg-[#fffdf8]" aria-hidden="true" />
             <div className="relative rounded-[10px] border border-[#d6cebf] bg-[#fffdf8] p-5">
-              <p className="text-[13px] text-[#5c5850]">Proof pack, example scenario</p>
+              <p className="text-[13px] text-[#5c5850]">How ready you are, example</p>
               <p className="mt-1 text-[20px] font-medium tracking-[-0.015em]">As of 14 March 2026</p>
               <div className="mt-5 flex flex-col gap-3.5">
                 {SCORES.map(([name, pct]) => (
@@ -115,8 +136,9 @@ export function Hero() {
                   </div>
                 ))}
               </div>
-              <p className="mt-[18px] border-t border-[#e4ddcf] pt-3.5 text-[13px] leading-snug text-[#5c5850]">Unknown never counts as passing.</p>
+              <p className="mt-[18px] border-t border-[#e4ddcf] pt-3.5 text-[13px] leading-snug text-[#5c5850]">Every score links to its evidence.</p>
             </div>
+          </div>
           </div>
         </motion.div>
       </div>

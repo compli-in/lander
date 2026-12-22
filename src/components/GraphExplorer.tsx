@@ -14,32 +14,32 @@ interface Hop {
 /** Each question is answered by a trail: the hops read top to bottom, ending at the fact that explains it. */
 export const questions: { ask: string; answer: string; trail: Hop[] }[] = [
   {
-    ask: "Why is DPDP §8(5) failing?",
-    answer: "Because analytics-replica sits in us-east-1, and your own policy says personal data stays in India.",
+    ask: "Why are we failing the DPDP Act?",
+    answer: "Because one database is in the US, and your own policy says customer data stays in India.",
     trail: [
-      { kind: "LAW", title: "DPDP Act §8(5)", sub: "Reasonable safeguards" },
-      { kind: "SHARED CONTROL", title: "Approved regions", sub: "also ISO 27001, SOC 2" },
-      { kind: "YOUR POLICY §3.2", title: "India only" },
-      { kind: "REALITY · AWS SCAN", title: "analytics-replica", sub: "region = us-east-1", fail: true },
+      { kind: "THE LAW", title: "Keep customer data safe", sub: "DPDP Act §8(5)" },
+      { kind: "THE CHECK", title: "Data stays in approved places", sub: "also counts for ISO 27001, SOC 2" },
+      { kind: "YOUR POLICY", title: "“Customer data stays in India.”" },
+      { kind: "WHAT WE FOUND", title: "One database is in the US", sub: "analytics-replica · us-east-1", fail: true },
     ],
   },
   {
     ask: "What does this one database affect?",
-    answer: "One database, one control, three frameworks. Fix it once and all three move.",
+    answer: "This one database affects three standards, so fixing it once improves all three.",
     trail: [
-      { kind: "ASSET", title: "analytics-replica", sub: "region = us-east-1", fail: true },
-      { kind: "SHARED CONTROL", title: "Approved regions" },
-      { kind: "FRAMEWORK", title: "DPDP Act", sub: "§8(5)" },
-      { kind: "FRAMEWORK", title: "ISO 27001", sub: "A.5.34" },
-      { kind: "FRAMEWORK", title: "SOC 2", sub: "CC6.1" },
+      { kind: "THE DATABASE", title: "One database is in the US", sub: "analytics-replica · us-east-1", fail: true },
+      { kind: "THE CHECK", title: "Data stays in approved places" },
+      { kind: "STANDARD", title: "DPDP Act", sub: "§8(5)" },
+      { kind: "STANDARD", title: "ISO 27001", sub: "A.5.34" },
+      { kind: "STANDARD", title: "SOC 2", sub: "CC6.1" },
     ],
   },
   {
-    ask: "What depends on Priya?",
-    answer: "She attested the incident response plan and owns two data stores. If she moves on, Compli knows exactly what needs a new owner.",
+    ask: "What is Priya responsible for?",
+    answer: "She signed off the incident plan and owns two databases, so if she leaves Compli knows what needs a new owner.",
     trail: [
-      { kind: "PERSON", title: "Priya Nair", sub: "DPO, approver" },
-      { kind: "ATTESTED", title: "Incident response plan", sub: "renews annually" },
+      { kind: "PERSON", title: "Priya Nair", sub: "Data protection officer" },
+      { kind: "SIGNED OFF", title: "Incident response plan", sub: "renews every year" },
       { kind: "OWNS", title: "customers-primary", sub: "ap-south-1 · RDS" },
       { kind: "OWNS", title: "kyc-documents", sub: "ap-south-1 · S3" },
     ],
@@ -55,7 +55,7 @@ export function GraphExplorer() {
   return (
     <div className="grid gap-8 rounded-2xl bg-[#e9e6fb] p-6 sm:p-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
       <div className="flex flex-col">
-        <h3 className="text-[28px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[34px]">Ask why. Get the trail.</h3>
+        <h3 className="text-[28px] font-medium leading-[1.1] tracking-[-0.03em] sm:text-[34px]">Ask why and see the proof</h3>
         <div role="tablist" aria-label="Questions you can ask" className="mt-5 flex flex-col items-start gap-2">
           {questions.map((q, i) => (
             <button

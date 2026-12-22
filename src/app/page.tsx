@@ -56,7 +56,7 @@ export default function Home() {
         <Ledger />
         <Platform />
         <Bento />
-        <CallToAction title="Start with one read-only connection." />
+        <CallToAction title="Getting started takes one read-only connection" />
         <Faq />
         <section className="relative overflow-hidden border-t border-[#d6cebf] bg-[#f5f2ea] px-4 py-20 sm:px-6 sm:py-24">
           <div

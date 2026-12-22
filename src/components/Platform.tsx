@@ -72,21 +72,21 @@ function AgentsFigure() {
 }
 
 const LAYERS: { fig: string; name: string; body: string; stat: string; figure: ReactNode; tint?: boolean }[] = [
-  { fig: "02.1", name: "Context lake", body: "Every fact keeps its source and its timestamp.", stat: "REPLAY ANY DATE", figure: <LakeFigure /> },
-  { fig: "02.2", name: "Ontology", body: "One typed model for DPDP, CERT-In, ISO 27001 and SOC 2.", stat: "SHARED CONTROLS", figure: <OntologyFigure />, tint: true },
-  { fig: "02.3", name: "Knowledge graph", body: "Law to rule to asset to owner, in one trail.", stat: "THREE-CLICK TRACE", figure: <GraphFigure /> },
-  { fig: "02.4", name: "Agents", body: "Five agents watch and propose. A person signs.", stat: "HUMAN APPROVAL", figure: <AgentsFigure /> },
+  { fig: "02.1", name: "It remembers everything", body: "Each fact is saved with its source and the time we saw it.", stat: "CONTEXT LAKE", figure: <LakeFigure /> },
+  { fig: "02.2", name: "One fix covers four standards", body: "When you fix a problem, every standard it affects updates too.", stat: "SHARED CONTROLS", figure: <OntologyFigure />, tint: true },
+  { fig: "02.3", name: "It shows you why", body: "Each problem is linked to the law, your policy and the person who owns it.", stat: "KNOWLEDGE GRAPH", figure: <GraphFigure /> },
+  { fig: "02.4", name: "It does the legwork", body: "Five AI agents watch your systems and draft fixes, and a person always makes the call.", stat: "AI AGENTS", figure: <AgentsFigure /> },
 ];
 
-const MCP_ROWS = [["asset", "analytics-replica · us-east-1"], ["rule", "Policy §3.2 · personal data stays in India"], ["source", "AWS scan · 02:10 · read-only"], ["affects", "DPDP Act · ISO 27001 · SOC 2"]];
-const MCP_TAGS = ["read-only", "identifiers masked", "bring your own model", "typed actions only"];
+const MCP_ROWS = [["what", "One database is in the US"], ["rule", "Your policy: customer data stays in India"], ["source", "AWS scan, 02:10"], ["affects", "DPDP Act · ISO 27001 · SOC 2"]];
+const MCP_TAGS = ["read-only", "names hidden from the AI", "bring your own AI model"];
 
 /** The platform: what it knows (lake, ontology, graph), who acts on it (agents), and how you ask it (trail, MCP). */
 export function Platform() {
   return (
     <section id="platform" className="border-t border-[#d6cebf] bg-[#f5f2ea] px-4 py-18 text-[#15140f] sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
-        <Heading index="02" label="The platform" title={<>Agents are only as good as <em>what they know.</em></>} />
+        <Heading index="02" label="The platform" title={<>What Compli does for you <em>every day</em></>} />
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {LAYERS.map((layer, i) => (
@@ -107,8 +107,8 @@ export function Platform() {
         <Reveal className="mt-5 flex flex-wrap items-center gap-8 rounded-2xl bg-[#15140f] px-6 py-8 text-[#f5f2ea] sm:px-9">
           <div className="min-w-0 flex-[1_1_320px]">
             <p className="font-mono text-[12px] text-[#8f8cf5]">02.5</p>
-            <h3 className="mt-2 text-[28px] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[34px]">Ask it from the tools you already use.</h3>
-            <p className="mt-2.5 max-w-[420px] text-[16px] leading-snug text-[#bdb7a9]">A read-only MCP server puts the same graph inside Claude and Cursor.</p>
+            <h3 className="mt-2 text-[28px] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[34px]">Ask questions in plain English</h3>
+            <p className="mt-2.5 max-w-[420px] text-[16px] leading-snug text-[#bdb7a9]">It also works inside Claude and Cursor through a read-only connection (MCP).</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {MCP_TAGS.map((tag) => (
                 <span key={tag} className="rounded-full border border-[#5c5850] px-2.5 py-1.5 font-mono text-[12px] text-[#bdb7a9]">{tag}</span>
@@ -116,7 +116,7 @@ export function Platform() {
             </div>
           </div>
           <div className="min-w-0 flex-[1_1_420px] overflow-x-auto rounded-xl border border-[#38352d] bg-[#1f1d18] p-5 font-mono text-[13px] leading-[1.7] sm:text-[14px]">
-            <p className="text-[#8f8cf5]">› why is DPDP §8(5) failing?</p>
+            <p className="text-[#8f8cf5]">› why are we failing the DPDP Act?</p>
             <dl className="mt-2">
               {MCP_ROWS.map(([k, v]) => (
                 <div key={k} className="flex gap-3">

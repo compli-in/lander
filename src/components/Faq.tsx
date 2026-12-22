@@ -3,9 +3,9 @@ import { faqs } from "@/data/faq";
 import { Heading, Reveal } from "./ui";
 
 const START = [
-  ["01", "Connect", "Read-only role, no agents to install."],
-  ["02", "Review", "Gaps arrive traced to law and policy."],
-  ["03", "Sign", "A named person approves every change."],
+  ["01", "Connect", "Link your tools in read-only mode, with nothing to install."],
+  ["02", "Review", "See what needs fixing, explained in plain words."],
+  ["03", "Approve", "Nothing changes until you say so."],
 ];
 
 /** Closing panel: one ask, then the three steps it starts. */
