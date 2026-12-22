@@ -37,7 +37,7 @@ export function Faq() {
   return (
     <section id="faq" className="border-t border-[#e5dfd7] bg-white px-4 py-18 text-[#111113] sm:px-6 sm:py-24">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[2fr_3fr]">
-        <Heading index="07" label="Questions" title={<>Asked <em>before signing up.</em></>} />
+        <Heading index="07" label="Questions" title={<>Questions people ask <em>before signing up</em></>} />
         <Reveal>
           <div className="divide-y divide-[#ece7e0] border-y border-[#ece7e0]">
             {faqs.map((faq) => (

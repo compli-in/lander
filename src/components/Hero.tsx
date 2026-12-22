@@ -74,7 +74,7 @@ export function Hero() {
               className="-mb-3 -ml-3 h-[120px] w-[120px] shrink-0 sm:h-[168px] sm:w-[168px]"
             />
             <p className="pb-4 text-[21px] font-bold leading-[1.15] tracking-[-0.015em] text-[#111113] sm:pb-7 sm:text-[26px]">
-              Your policy says India only. One database disagrees.
+              Your policy says India only, but one database is in the US.
             </p>
           </div>
 
@@ -98,7 +98,7 @@ export function Hero() {
             <div>
               <p className="text-[17px] font-bold leading-snug">Move analytics-replica to Mumbai</p>
               <p className="mt-1 text-[14px] leading-snug text-[#dce7ef]">
-                An agent drafted a four-step fix. Nothing changes until Priya approves.
+                An agent drafted a four-step fix, and nothing changes until Priya approves it.
               </p>
             </div>
             <span className="inline-flex shrink-0 items-center justify-center rounded-md bg-[#faf6ef] px-5 py-2.5 text-[15px] font-bold text-[#111113]" aria-hidden="true">

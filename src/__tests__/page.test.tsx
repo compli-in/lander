@@ -10,8 +10,7 @@ describe("Home page", () => {
     expect(screen.getByRole("heading", { name: /a tuesday night at acme fintech/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /every answer shows where it came from/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /five agents collect and draft/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /careful by design/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /built in india/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /how we keep your data safe/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /one finding, three kinds of work/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/work email/i)).toBeInTheDocument();
   });

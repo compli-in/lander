@@ -64,7 +64,7 @@ export function Agents() {
   return (
     <section id="agents" className="relative border-b border-[#e5dfd7] bg-[#faf6ef] px-4 py-18 text-[#111113] sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
-        <Heading index="03" label="The agents" title={<>Five agents collect and draft. <em>A named person decides.</em></>}>
+        <Heading index="03" label="The agents" title={<>Five agents collect and draft, <em>and a named person decides</em></>}>
           Only the Scanner runs by itself, and it only reads.
         </Heading>
 

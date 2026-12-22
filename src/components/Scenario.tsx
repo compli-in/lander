@@ -16,11 +16,11 @@ interface Step {
 export const steps: Step[] = [
   { time: "02:10", short: "Detected", actor: "Scanner", title: "A new database appears overnight.", body: "A read-only scan finds a replica that no ticket mentions.", window: "Assets" },
   { time: "02:11", short: "Classified", actor: "Discovery", title: "It holds customer records.", body: "The replica copies customer data, so an agent proposes treating it as personal data.", window: "Assets / analytics-replica" },
-  { time: "02:11", short: "Traced", actor: "Graph", title: "The policy and the database disagree.", body: "Your policy says India only. The replica sits in us-east-1.", window: "Issues / Personal data outside India" },
-  { time: "02:12", short: "Drafted", actor: "Remediation", title: "A fix is drafted before morning.", body: "A four-step plan, with identifiers masked before any model sees them.", window: "Proposal" },
-  { time: "09:04", short: "Approved", actor: "Priya · DPO", title: "Priya approves it in Slack.", body: "The agent proposes. A named person decides, and the decision is logged.", window: "Slack · #compliance" },
+  { time: "02:11", short: "Traced", actor: "Graph", title: "The policy and the database disagree.", body: "Your policy says India only, but the replica sits in us-east-1.", window: "Issues / Personal data outside India" },
+  { time: "02:12", short: "Drafted", actor: "Remediation", title: "A fix is drafted before morning.", body: "It is a four-step plan, and names are masked before any AI model sees them.", window: "Proposal" },
+  { time: "09:04", short: "Approved", actor: "Priya · DPO", title: "Priya approves it in Slack.", body: "Priya reads the plan and approves it, and her decision is logged.", window: "Slack · #compliance" },
   { time: "Next scan", short: "Closed", actor: "Rule engine", title: "The next scan confirms the fix.", body: "The replica is now in ap-south-1. The issue closes and the scores update.", window: "Home" },
-  { time: "3 mo later", short: "Audited", actor: "Auditor", title: "Three months later, an auditor asks.", body: "“What was true on 14 March?” The answer is a lookup, with its evidence attached.", window: "As of 14 March" },
+  { time: "3 mo later", short: "Audited", actor: "Auditor", title: "Three months later, an auditor asks.", body: "They want to know what was true on 14 March, and the answer comes back with its evidence attached.", window: "As of 14 March" },
 ];
 
 const AUTO_INTERVAL_MS = 3200;

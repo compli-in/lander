@@ -60,7 +60,7 @@ export function RoutingDiagram() {
             Where the proof comes from
           </p>
           <h2 className="display mt-3 text-[30px] text-[#111113] sm:text-[42px]">
-            Collect the proof once. <em>Use it for every framework.</em>
+            Collect the proof once <em>and use it for every framework</em>
           </h2>
         </Reveal>
 

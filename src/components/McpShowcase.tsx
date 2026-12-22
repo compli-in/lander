@@ -68,10 +68,10 @@ export function McpShowcase() {
           03.1 / MCP Server
         </p>
         <h3 className="display mt-2 text-2xl text-[color:var(--text)] sm:text-3xl">
-          Ask from Claude or Cursor. <em>Read-only by design.</em>
+          Ask from Claude or Cursor <em>with read-only access</em>
         </h3>
         <p className="mt-3 text-[14.5px] leading-relaxed text-[color:var(--text-dim)]">
-          10 read-only tools scoped to the signed-in user. No assistant can approve or modify anything.
+          There are 10 read-only tools, scoped to the signed-in user, so no assistant can approve or change anything.
         </p>
 
         <div className="mt-5 flex flex-wrap gap-1.5">

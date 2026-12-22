@@ -1,22 +1,21 @@
 import Image from "next/image";
-import { comparisonRows } from "@/data/comparison";
 import { Heading, Reveal } from "./ui";
 
 const SECURITY_MORE = ["Tenant isolation in the database", "A separate key per credential", "Unknown never counts as passing"];
 
-/** Security guarantees, mobile-native India-first comparison, and the three kinds of work behind one finding. */
+/** Security guarantees and the three kinds of work behind one finding. */
 export function Trust() {
   return (
     <>
       <section className="relative border-b border-[#e5dfd7] bg-white px-4 py-18 text-[#111113] sm:px-6 sm:py-24">
         <div className="mx-auto max-w-6xl">
-          <Heading index="04" label="Security" title={<>Careful by design, <em>not by promise.</em></>} />
+          <Heading index="04" label="Security" title={<>How we keep <em>your data safe</em></>} />
           <div className="grid gap-3 lg:grid-cols-3">
             <Reveal className="flex min-h-[260px] flex-col justify-between rounded-lg bg-[#111113] p-7 text-[#faf6ef]">
               <p className="text-[150px] font-bold leading-[0.8] tracking-[-0.06em]" aria-hidden="true">0</p>
               <div>
                 <h3 className="text-[24px] font-bold leading-tight tracking-[-0.015em]"><span className="sr-only">Zero </span>write access</h3>
-                <p className="mt-1 text-[15px] text-[#dce7ef]">Read-only, single-use scans.</p>
+                <p className="mt-1 text-[15px] text-[#dce7ef]">Scans are read-only and run once.</p>
               </div>
             </Reveal>
 
@@ -53,7 +52,7 @@ export function Trust() {
               </svg>
               <div>
                 <h3 className="text-[24px] font-bold leading-tight tracking-[-0.015em]">Tamper-evident log</h3>
-                <p className="mt-1 text-[15px] text-[#343438]">Every change chained to the last.</p>
+                <p className="mt-1 text-[15px] text-[#343438]">Each change is linked to the one before it.</p>
               </div>
             </Reveal>
           </div>
@@ -69,62 +68,6 @@ export function Trust() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section className="relative border-b border-[#e5dfd7] bg-[#faf6ef] px-4 py-18 text-[#111113] sm:px-6 sm:py-24">
-        <div className="mx-auto max-w-6xl">
-          <Heading index="05" label="India-first" title={<>Built in India, <em>for Indian businesses.</em></>} />
-          <Reveal>
-            {/* Mobile-native comparison cards (no horizontal scrolling) */}
-            <div className="grid gap-2.5 sm:hidden">
-              {comparisonRows.map((r) => (
-                <div key={r.dimension} className="rounded-xl border border-[color:var(--border)] bg-white p-4">
-                  <p className="text-[13.5px] font-semibold text-[color:var(--text)]">{r.dimension}</p>
-                  <div className="mt-2.5 grid gap-1.5 text-[13px]">
-                    <p className="flex items-center justify-between gap-2 rounded-lg bg-[#dce7ef]/70 px-3 py-2 font-medium text-[color:var(--text)]">
-                      <span>Compli</span>
-                      <span className="text-right text-emerald-700">✓ {r.compli}</span>
-                    </p>
-                    <p className="flex items-center justify-between gap-2 px-3 py-1 text-[color:var(--text-muted)]">
-                      <span>Vanta / Drata</span>
-                      <span className="text-right">{r.vanta}</span>
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Desktop table */}
-            <div className="hidden overflow-hidden rounded-2xl border border-[color:var(--border)] bg-white sm:block">
-              <table className="w-full border-collapse text-left">
-                <caption className="sr-only">Compli versus competitors comparison</caption>
-                <thead>
-                  <tr className="border-b border-[color:var(--border)] bg-zinc-50/80 font-mono text-[11px] uppercase tracking-[0.12em] text-[color:var(--text-muted)]">
-                    <th scope="col" className="px-6 py-3 font-medium">Dimension</th>
-                    <th scope="col" className="px-6 py-3 font-medium">Vanta or Drata</th>
-                    <th scope="col" className="bg-[#dce7ef]/60 px-6 py-3 font-semibold text-[color:var(--text)]">Compli</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[color:var(--hair)]">
-                  {comparisonRows.map((r) => (
-                    <tr key={r.dimension} className="transition-colors hover:bg-zinc-50/50">
-                      <td className="px-6 py-3.5 text-[14px] font-medium text-[color:var(--text)]">{r.dimension}</td>
-                      <td className="px-6 py-3.5 text-[14px] text-[color:var(--text-muted)]">{r.vanta}</td>
-                      <td className="bg-[#dce7ef]/40 px-6 py-3.5 text-[14px] font-medium text-[color:var(--text)]">
-                        <span className="inline-flex items-center gap-2">
-                          <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700" aria-hidden="true">
-                            <svg viewBox="0 0 12 12" className="h-2.5 w-2.5"><path d="M2.5 6.2L5 8.7L9.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                          </span>
-                          {r.compli}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Reveal>
         </div>
       </section>
 
@@ -149,7 +92,7 @@ export function Trust() {
                   ))}
                 </div>
                 <h3 className="mt-5 text-[22px] font-bold tracking-[-0.015em]">Collect the proof</h3>
-                <p className="mt-1 text-[15.5px] text-[#343438]">Agents gather it, source and date attached.</p>
+                <p className="mt-1 text-[15.5px] text-[#343438]">Agents gather it with the source and date attached.</p>
               </li>
             </Reveal>
 
@@ -186,7 +129,7 @@ export function Trust() {
                   </div>
                 </div>
                 <h3 className="mt-5 text-[22px] font-bold tracking-[-0.015em]">Close the gap</h3>
-                <p className="mt-1 text-[15.5px] text-[#dce7ef]">Your team fixes it. The record shows who.</p>
+                <p className="mt-1 text-[15.5px] text-[#dce7ef]">Your team fixes it and the record shows who did.</p>
               </li>
             </Reveal>
           </ol>
