@@ -14,10 +14,11 @@ describe("GraphExplorer", () => {
     expect(screen.getByRole("status")).toHaveTextContent(questions[1].answer);
   });
 
-  it("only draws paths between nodes that exist", () => {
-    render(<GraphExplorer />);
-    // A missing node would throw while computing the curve, so rendering each question is the check.
-    questions.forEach((q) => expect(q.edges.length).toBeGreaterThan(0));
+  it("gives every question a chain of proof to show", () => {
+    questions.forEach((q) => {
+      expect(q.columns.length).toBeGreaterThan(1);
+      q.columns.forEach((column) => expect(column.length).toBeGreaterThan(0));
+    });
   });
 });
 

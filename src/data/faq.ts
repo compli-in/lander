@@ -1,9 +1,14 @@
 /** Questions shown on the home page. The same list feeds the structured data, so the two never drift apart. */
 export const faqs: { question: string; answer: string }[] = [
   {
-    question: "What makes Compli agentic?",
+    question: "What do the AI agents do?",
     answer:
       "Five AI agents work on a knowledge graph of your company. They start scans, classify data stores, draft fixes, turn policy sentences into checks and chase evidence. Each proposal comes with its reasoning, and a named person approves it.",
+  },
+  {
+    question: "What do your specialists do?",
+    answer:
+      "A specialist helps you read a finding, decide what it means for your business and improve the policy behind it. Your own team makes any change to your systems, and the fix and its reviewer are recorded.",
   },
   {
     question: "Can an agent change something without my approval?",
@@ -17,12 +22,13 @@ export const faqs: { question: string; answer: string }[] = [
   },
   {
     question: "Does Compli cover the DPDP Act?",
-    answer: "Yes. Compli is DPDP-first, with native coverage of the DPDP Act and Rules from day one, alongside CERT-In directions.",
+    answer:
+      "Yes. Compli is DPDP-first: the Act and the 2025 Rules are modelled section by section and rule by rule, alongside the CERT-In directions. Most duties of a Data Fiduciary apply from 13 May 2027, and each requirement says when it comes into force.",
   },
   {
     question: "Does Compli support SOC 2 and ISO 27001?",
     answer:
-      "Yes. Both are supported alongside the DPDP Act and CERT-In. One shared set of controls sits under all four, so work done for one framework counts toward the others where they overlap.",
+      "Yes. Both are supported alongside the DPDP Act, CERT-In, RBI's directions for banks and NBFCs, SEBI CSCRF, PCI DSS, GDPR and HIPAA: ten frameworks and 870 requirements in all. One shared set of 190 controls sits under all of them, so work done for one framework counts toward the others where they overlap.",
   },
   {
     question: "Where is data stored?",
