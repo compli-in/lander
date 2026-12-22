@@ -78,7 +78,6 @@ const LAYERS: { fig: string; name: string; body: string; stat: string; figure: R
   { fig: "02.4", name: "It does the legwork", body: "Five AI agents watch your systems and draft fixes, and a person always makes the call.", stat: "AI AGENTS", figure: <AgentsFigure /> },
 ];
 
-const MCP_ROWS = [["what", "One database is in the US"], ["rule", "Your policy: customer data stays in India"], ["source", "AWS scan, 02:10"], ["affects", "DPDP Act · ISO 27001 · SOC 2"]];
 const MCP_TAGS = ["read-only", "names hidden from the AI", "bring your own AI model"];
 
 /** The platform: what it knows (lake, ontology, graph), who acts on it (agents), and how you ask it (trail, MCP). */
@@ -115,16 +114,12 @@ export function Platform() {
               ))}
             </div>
           </div>
-          <div className="min-w-0 flex-[1_1_420px] overflow-x-auto rounded-xl border border-[#38352d] bg-[#1f1d18] p-5 font-mono text-[13px] leading-[1.7] sm:text-[14px]">
-            <p className="text-[#8f8cf5]">› why are we failing the DPDP Act?</p>
-            <dl className="mt-2">
-              {MCP_ROWS.map(([k, v]) => (
-                <div key={k} className="flex gap-3">
-                  <dt className="w-16 shrink-0 text-[#bdb7a9]">{k}</dt>
-                  <dd className="min-w-0">{v}</dd>
-                </div>
-              ))}
-            </dl>
+          <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-3">
+            <p className="max-w-[85%] self-end rounded-2xl rounded-br-md bg-[#3a36db] px-4 py-3 text-[16px] text-white">Why are we failing the DPDP Act?</p>
+            <div className="max-w-[90%] self-start rounded-2xl rounded-bl-md bg-[#fffdf8] px-4 py-3 text-[#15140f]">
+              <p className="text-[16px] leading-snug">One database is in the US, and your policy says customer data stays in India. It also affects ISO 27001 and SOC 2.</p>
+              <p className="mt-2 font-mono text-[12px] text-[#5c5850]">Source: AWS scan, 02:10</p>
+            </div>
           </div>
         </Reveal>
       </div>

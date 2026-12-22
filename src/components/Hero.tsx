@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { FormEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { EASE, Seal } from "./ui";
 
@@ -25,6 +26,17 @@ export function Hero() {
     transition: { duration: 0.5, ease: EASE, delay },
   });
 
+  /** Carries the email down to the full form so the visitor only types it once. */
+  function start(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const email = String(new FormData(e.currentTarget).get("hero-email") ?? "");
+    const form = document.getElementById("early-access");
+    const target = form?.querySelector<HTMLInputElement>('input[name="email"]');
+    if (target) target.value = email;
+    form?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+    form?.querySelector<HTMLInputElement>('input[name="company"]')?.focus({ preventScroll: true });
+  }
+
   return (
     <section className="relative overflow-hidden bg-[#f5f2ea] pt-28 sm:pt-36">
       <div className="ruled pointer-events-none absolute inset-x-0 bottom-0 top-[560px]" aria-hidden="true" />
@@ -45,21 +57,26 @@ export function Hero() {
             </span>
           </motion.h1>
           <motion.p {...enter(0.08)} className="mx-auto mt-8 max-w-[640px] text-[17px] leading-normal text-[#5c5850] sm:text-[19px]">
-            Compli connects to the tools your company already uses and checks them every day. When something needs fixing, it explains the problem in plain words and prepares the fix for you to approve.
+            Compli checks your company against the DPDP Act, CERT-In, ISO 27001 and SOC 2 every day. When something needs fixing, it explains the problem in plain words and prepares the fix for you to approve.
           </motion.p>
-          <motion.div {...enter(0.14)} className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="#early-access" className="inline-flex min-h-[48px] items-center rounded-lg bg-[#3a36db] px-6 text-[15px] font-medium text-white transition hover:bg-[#2f2bb8]">
+          <motion.form {...enter(0.14)} onSubmit={start} className="mx-auto mt-8 flex max-w-[480px] flex-col gap-2 rounded-xl border border-[#15140f] bg-[#fffdf8] p-1.5 sm:flex-row">
+            <input
+              required
+              type="email"
+              name="hero-email"
+              aria-label="Email address"
+              placeholder="you@company.com"
+              className="min-h-[48px] min-w-0 flex-1 rounded-lg bg-transparent px-4 text-[16px] text-[#15140f] placeholder:text-[#8a857b] focus:outline-none"
+            />
+            <button type="submit" className="min-h-[48px] shrink-0 rounded-lg bg-[#3a36db] px-6 text-[15px] font-medium text-white transition hover:bg-[#2f2bb8]">
               Request early access
-            </Link>
-            <Link href="#story" className="inline-flex min-h-[48px] items-center rounded-lg border border-[#15140f] px-6 text-[15px] font-medium text-[#15140f] transition hover:bg-[#fffdf8]">
+            </button>
+          </motion.form>
+          <motion.p {...enter(0.18)} className="mt-4 text-[15px]">
+            <Link href="#story" className="font-medium text-[#15140f] underline decoration-[#3a36db] decoration-2 underline-offset-4 hover:text-[#3a36db]">
               See an example
             </Link>
-          </motion.div>
-          <motion.ul {...enter(0.18)} className="mt-7 flex flex-wrap justify-center gap-2" aria-label="Standards covered">
-            {["DPDP Act", "CERT-In", "ISO 27001", "SOC 2"].map((f) => (
-              <li key={f} className="rounded-full border border-[#d6cebf] bg-[#fffdf8] px-3.5 py-1.5 text-[14px] font-medium">{f}</li>
-            ))}
-          </motion.ul>
+          </motion.p>
         </div>
 
         <motion.div {...enter(0.22)} className="mt-16 flex flex-col items-center gap-6 pb-24 lg:mt-[88px] lg:flex-row lg:items-start lg:justify-center lg:gap-0">
