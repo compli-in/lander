@@ -2,25 +2,45 @@ import Link from 'next/link';
 import { getAllPosts } from '@/lib/blog';
 import { TopNav } from '@/components/TopNav';
 import Footer from '@/components/Footer';
+import JsonLd from '@/components/JsonLd';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Blog - Compli',
-  description: 'Insights on compliance, data protection, and security best practices.',
+  title: 'Blog: DPDP Act, CERT-In, ISO 27001 and SOC 2 guides',
+  description:
+    'Plain-English guides to Indian compliance: the DPDP Act and Rules 2025, CERT-In directions, RBI and SEBI cyber security rules, ISO 27001 and SOC 2.',
+  alternates: { canonical: '/blog' },
 };
 
 export default function BlogPage() {
   const posts = getAllPosts();
 
+  const blogSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'Compli blog',
+    url: 'https://compli.in/blog',
+    inLanguage: 'en-IN',
+    publisher: { '@type': 'Organization', name: 'Compli', url: 'https://compli.in' },
+    blogPost: posts.slice(0, 50).map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.title,
+      url: `https://compli.in/blog/${post.slug}`,
+      datePublished: post.date,
+      dateModified: post.updated ?? post.date,
+    })),
+  };
+
   return (
     <div className="min-h-screen bg-[color:var(--bg)] text-[color:var(--text)]">
+      <JsonLd data={blogSchema} />
       <TopNav />
       <main className="pt-32 pb-20 px-6">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-4xl font-semibold tracking-tight text-[color:var(--text)] mb-4">Blog</h1>
           <p className="text-lg text-[color:var(--text-dim)] mb-12">
-            Insights on compliance, data protection, and security best practices.
+            Plain-English guides to Indian compliance: the DPDP Act, CERT-In, RBI and SEBI rules, ISO 27001 and SOC 2.
           </p>
 
           {posts.length === 0 ? (

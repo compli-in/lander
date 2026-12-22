@@ -4,6 +4,7 @@ import { LegalPage } from "@/components/LegalPage";
 export const metadata: Metadata = {
   title: "Terms of Use",
   description: "Terms for using the compli.in website.",
+  alternates: { canonical: "/terms" },
 };
 
 /** Terms for the website. */

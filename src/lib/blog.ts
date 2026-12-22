@@ -10,7 +10,13 @@ export interface BlogPost {
   title: string;
   description: string;
   date: string;
+  /** When the post was last revised, from `updated:` in the front matter. */
+  updated?: string;
   author: string;
+  /** Set when `author` is a named person: their role, shown under the title. */
+  authorRole?: string;
+  /** A public profile for the author (LinkedIn or similar). */
+  authorUrl?: string;
   readingTime: string;
   content: string;
 }
@@ -20,7 +26,13 @@ export interface BlogPostMeta {
   title: string;
   description: string;
   date: string;
+  /** When the post was last revised, from `updated:` in the front matter. */
+  updated?: string;
   author: string;
+  /** Set when `author` is a named person: their role, shown under the title. */
+  authorRole?: string;
+  /** A public profile for the author (LinkedIn or similar). */
+  authorUrl?: string;
   readingTime: string;
 }
 
@@ -52,7 +64,10 @@ export function getAllPosts(): BlogPostMeta[] {
         title: data.title || slug,
         description: data.description || '',
         date: normalizeDate(data.date),
+        updated: data.updated ? normalizeDate(data.updated) : undefined,
         author: data.author || 'Compli Team',
+        authorRole: data.authorRole || undefined,
+        authorUrl: data.authorUrl || undefined,
         readingTime: stats.text,
       };
     })
@@ -78,10 +93,23 @@ export function getPostBySlug(slug: string): BlogPost | null {
     title: data.title || slug,
     description: data.description || '',
     date: normalizeDate(data.date),
+    updated: data.updated ? normalizeDate(data.updated) : undefined,
     author: data.author || 'Compli Team',
+    authorRole: data.authorRole || undefined,
+    authorUrl: data.authorUrl || undefined,
     readingTime: stats.text,
     content,
   };
+}
+
+/**
+ * True when the byline names the company rather than a person.
+ *
+ * @param author - The `author` value from a post's front matter.
+ * @returns Whether structured data should describe the author as an organisation.
+ */
+export function isCompanyAuthor(author: string): boolean {
+  return /^compli( team)?$/i.test(author.trim());
 }
 
 export function getAllSlugs(): string[] {

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { DM_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@/components/Analytics";
 
-const geist = Geist({
-  variable: "--font-geist",
+const geist = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   display: "swap",
 });
@@ -15,22 +15,14 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const display = Instrument_Serif({
-  variable: "--font-display",
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://compli.in"),
   title: {
-    default: "Compli · The agentic compliance platform for India",
+    default: "compli.in · Security compliance, built in India",
     template: "%s | Compli",
   },
   description:
-    "Compli builds a living knowledge graph of your company and puts AI agents to work on it: DPDP Act, CERT-In, ISO 27001 and SOC 2, with every answer traced to its proof. Built in India.",
+    "Our AI collects audit evidence from your tools. Our specialists help you fix gaps and write the policies your business needs. DPDP Act, CERT-In, RBI, SEBI CSCRF, ISO 27001, SOC 2, PCI DSS, GDPR and HIPAA.",
   keywords: [
     "agentic compliance",
     "compliance knowledge graph",
@@ -39,37 +31,31 @@ export const metadata: Metadata = {
     "SOC 2 automation",
     "ISO 27001",
     "DPDP Act",
-    "compliance scanning",
-    "AWS security",
-    "Azure compliance",
-    "GCP compliance",
-    "Kubernetes security",
-    "CISO dashboard",
-    "compliance posture",
+    "DPDP compliance software",
+    "CERT-In compliance",
+    "RBI cyber security compliance",
+    "SEBI CSCRF",
+    "PCI DSS",
+    "GDPR",
     "India compliance",
     "CERT-In",
-    "security automation",
-    "cloud security posture management",
-    "CSPM",
+    "compliance automation India",
   ],
   authors: [{ name: "Compli" }],
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
-    title: "Compli — The agentic compliance platform for India",
+    title: "compli.in · Security compliance, built in India",
     description:
-      "A knowledge graph of your company, with AI agents working on it. DPDP Act, CERT-In, ISO 27001 and SOC 2, every answer traced to its proof.",
+      "Our AI collects audit evidence from your tools. Our specialists help you fix gaps and write the policies your business needs. DPDP Act, CERT-In, RBI, SEBI CSCRF, ISO 27001, SOC 2, PCI DSS, GDPR and HIPAA.",
     url: "https://compli.in",
     siteName: "Compli",
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Compli — The agentic compliance platform for India",
+    title: "compli.in · Security compliance, built in India",
     description:
-      "A knowledge graph of your company, with AI agents working on it. DPDP Act, CERT-In, ISO 27001 and SOC 2, every answer traced to its proof.",
+      "Our AI collects audit evidence from your tools. Our specialists help you fix gaps and write the policies your business needs. DPDP Act, CERT-In, RBI, SEBI CSCRF, ISO 27001, SOC 2, PCI DSS, GDPR and HIPAA.",
   },
   robots: {
     index: true,
@@ -91,7 +77,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${geist.variable} ${geistMono.variable} ${display.variable} font-sans antialiased`}>
+      <body className={`${geist.variable} ${geistMono.variable} font-sans antialiased`}>
         {children}
         <Analytics measurementId={process.env.NEXT_PUBLIC_GA_ID} />
       </body>

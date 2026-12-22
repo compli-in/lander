@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { MDXRemote } from 'next-mdx-remote/rsc';
-import { getPostBySlug, getAllSlugs } from '@/lib/blog';
+import { getPostBySlug, getAllSlugs, isCompanyAuthor } from '@/lib/blog';
 import { TopNav } from '@/components/TopNav';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props) {
   const post = getPostBySlug(slug);
 
   if (!post) {
-    return { title: 'Post Not Found - Compli' };
+    return { title: 'Post not found', robots: { index: false } };
   }
 
   return {
@@ -34,6 +34,7 @@ export async function generateMetadata({ params }: Props) {
       description: post.description,
       type: 'article',
       publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
       authors: [post.author],
     },
   };
@@ -53,16 +54,22 @@ export default async function BlogPostPage({ params }: Props) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.date,
-    author: {
-      '@type': 'Organization',
-      name: post.author,
-      url: 'https://compli.in',
-    },
+    dateModified: post.updated ?? post.date,
+    inLanguage: 'en-IN',
+    author: isCompanyAuthor(post.author)
+      ? { '@type': 'Organization', name: 'Compli', url: 'https://compli.in' }
+      : {
+          '@type': 'Person',
+          name: post.author,
+          ...(post.authorRole ? { jobTitle: post.authorRole } : {}),
+          ...(post.authorUrl ? { url: post.authorUrl, sameAs: [post.authorUrl] } : {}),
+          worksFor: { '@type': 'Organization', name: 'Compli', url: 'https://compli.in' },
+        },
     publisher: {
       '@type': 'Organization',
       name: 'Compli',
       url: 'https://compli.in',
+      logo: { '@type': 'ImageObject', url: 'https://compli.in/brand/compli-ink.svg' },
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
@@ -131,10 +138,28 @@ export default async function BlogPostPage({ params }: Props) {
                   day: 'numeric',
                 })}
               </time>
+              {post.updated && post.updated !== post.date && (
+                <>
+                  <span>·</span>
+                  <span>
+                    Updated{' '}
+                    <time dateTime={post.updated}>
+                      {new Date(post.updated).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                    </time>
+                  </span>
+                </>
+              )}
               <span>·</span>
               <span>{post.readingTime}</span>
               <span>·</span>
-              <span>{post.author}</span>
+              <span>
+                {post.authorUrl ? (
+                  <a href={post.authorUrl} rel="author" className="hover:text-[color:var(--text)]">{post.author}</a>
+                ) : (
+                  post.author
+                )}
+                {post.authorRole ? `, ${post.authorRole}` : ''}
+              </span>
             </div>
             <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-[color:var(--text)] leading-tight mb-6">
               {post.title}
@@ -144,12 +169,39 @@ export default async function BlogPostPage({ params }: Props) {
             </p>
           </header>
 
-          <div className="prose prose-invert prose-lg max-w-none prose-headings:font-semibold prose-headings:text-[color:var(--text)] prose-p:text-[color:var(--text-dim)] prose-li:text-[color:var(--text-dim)] prose-strong:text-[color:var(--text)] prose-a:text-[color:var(--accent)] prose-a:no-underline hover:prose-a:underline prose-code:text-[color:var(--accent)] prose-code:bg-[color:var(--bg-card)] prose-pre:bg-[color:var(--bg-card)] prose-pre:border prose-pre:border-[color:var(--border)] prose-blockquote:text-[color:var(--text-dim)] prose-blockquote:border-[color:var(--accent)]">
+          <div className="prose prose-lg max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-[color:var(--text)] prose-p:text-[color:var(--text-dim)] prose-li:text-[color:var(--text-dim)] prose-strong:text-[color:var(--text)] prose-a:text-[color:var(--accent)] prose-a:no-underline hover:prose-a:underline prose-code:text-[color:var(--text)] prose-code:bg-zinc-100 prose-pre:bg-[#09090b] prose-pre:text-zinc-100 prose-pre:border prose-pre:border-zinc-800 prose-blockquote:text-[color:var(--text-dim)] prose-blockquote:border-[color:var(--accent)]">
             <MDXRemote source={post.content} />
           </div>
+
+          <RelatedGuide slug={slug} />
         </article>
       </main>
       <Footer />
     </div>
+  );
+}
+
+/**
+ * Points readers of a DPDP or CERT-In post to the matching overview page, so
+ * the two overview pages collect links from every post on their subject.
+ *
+ * @param slug - The post's slug.
+ * @returns A short link block, or nothing when no overview fits.
+ */
+function RelatedGuide({ slug }: { slug: string }) {
+  const s = slug.toLowerCase();
+  const guide = s.includes('cert-in')
+    ? { href: '/cert-in-compliance', label: 'CERT-In compliance: the full checklist and how Compli tracks it' }
+    : s.includes('dpdp')
+      ? { href: '/dpdp-compliance', label: 'DPDP Act compliance: every duty, the deadlines, and how Compli tracks them' }
+      : null;
+  if (!guide) return null;
+  return (
+    <aside className="mt-16 rounded-2xl border border-[color:var(--border)] bg-[color:var(--bg-card)] p-6">
+      <p className="text-sm text-[color:var(--text-muted)]">Overview</p>
+      <Link href={guide.href} className="mt-1 block text-lg font-medium text-[color:var(--text)] hover:underline">
+        {guide.label}
+      </Link>
+    </aside>
   );
 }
