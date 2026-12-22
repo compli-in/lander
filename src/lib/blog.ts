@@ -71,13 +71,15 @@ export function getPostBySlug(slug: string): BlogPost | null {
 
   const fileContents = fs.readFileSync(filePath, 'utf8');
   const { data, content } = matter(fileContents);
+  const date = normalizeDate(data.date);
+  if (new Date(date) > new Date()) return null; // scheduled: hidden until its date (UTC)
   const stats = readingTime(content);
 
   return {
     slug,
     title: data.title || slug,
     description: data.description || '',
-    date: normalizeDate(data.date),
+    date,
     author: data.author || 'Compli Team',
     readingTime: stats.text,
     content,
@@ -85,12 +87,5 @@ export function getPostBySlug(slug: string): BlogPost | null {
 }
 
 export function getAllSlugs(): string[] {
-  if (!fs.existsSync(contentDirectory)) {
-    return [];
-  }
-
-  const files = fs.readdirSync(contentDirectory);
-  return files
-    .filter((file) => file.endsWith('.mdx'))
-    .map((file) => file.replace(/\.mdx$/, ''));
+  return getAllPosts().map((post) => post.slug);
 }
