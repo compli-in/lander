@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CookieSettingsButton } from "./Analytics";
 import { Logo } from "./ui";
+import { socialLinks } from "@/data/social";
 
 export default function Footer() {
   return (
@@ -26,6 +27,11 @@ export default function Footer() {
             <Link href="/terms" className="transition-colors hover:text-[#111113]">Terms</Link>
             <CookieSettingsButton enabled={Boolean(process.env.NEXT_PUBLIC_GA_ID)} />
             <a href="mailto:hello@compli.in" className="transition-colors hover:text-[#111113]">Contact</a>
+            {socialLinks.map((s) => (
+              <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#111113]">
+                {s.name}
+              </a>
+            ))}
           </div>
         </div>
 
