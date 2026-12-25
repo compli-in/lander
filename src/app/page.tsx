@@ -10,6 +10,7 @@ import { faqs } from "@/data/faq";
 import { EarlyAccessForm } from "@/components/EarlyAccessForm";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import { socialLinks } from "@/data/social";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -26,9 +27,8 @@ const organizationSchema = {
   email: "hello@compli.in",
   foundingDate: "2026",
   areaServed: "IN",
-  // Add the company's LinkedIn, X and GitHub pages here once they exist:
-  // search engines and AI answers use these to confirm who the company is.
-  sameAs: [],
+  // Search engines and AI answers use these to confirm who the company is. Edit src/data/social.ts.
+  sameAs: socialLinks.map((s) => s.href),
 };
 
 const websiteSchema = {
