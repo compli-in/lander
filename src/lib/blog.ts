@@ -8,6 +8,8 @@ const contentDirectory = path.join(process.cwd(), 'content/blog');
 export interface BlogPost {
   slug: string;
   title: string;
+  /** A shorter title for search results, from `seoTitle:` in the front matter. */
+  seoTitle?: string;
   description: string;
   date: string;
   /** When the post was last revised, from `updated:` in the front matter. */
@@ -93,6 +95,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
   return {
     slug,
     title: data.title || slug,
+    seoTitle: data.seoTitle || undefined,
     description: data.description || '',
     date,
     updated: data.updated ? normalizeDate(data.updated) : undefined,

@@ -18,6 +18,20 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
+/** Search engines cut titles at about 70 characters. */
+const MAX_TITLE = 70;
+const SUFFIX = ' | Compli';
+
+/**
+ * Keeps the "| Compli" suffix only when the full title still fits in search results.
+ *
+ * @param title - The post's title, or its shorter `seoTitle`.
+ * @returns A title for the page's metadata.
+ */
+function searchTitle(title: string): string | { absolute: string } {
+  return title.length + SUFFIX.length <= MAX_TITLE ? title : { absolute: title };
+}
+
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
@@ -27,7 +41,7 @@ export async function generateMetadata({ params }: Props) {
   }
 
   return {
-    title: post.title,
+    title: searchTitle(post.seoTitle ?? post.title),
     description: post.description,
     alternates: {
       canonical: `/blog/${slug}`,

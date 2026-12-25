@@ -3,9 +3,9 @@ import Link from "next/link";
 import { GuidePage, type GuideFaq } from "@/components/GuidePage";
 
 export const metadata: Metadata = {
-  title: "CERT-In compliance: 6-hour reporting, 180-day logs and checklist",
+  title: "CERT-In compliance: 6-hour reporting, 180-day logs, checklist",
   description:
-    "What the CERT-In Directions of April 2022 require: reporting incidents within 6 hours, keeping logs for 180 days in India, clock sync and a point of contact. A checklist, and how Compli tracks it.",
+    "What the CERT-In Directions require: report incidents within 6 hours, keep logs 180 days in India, sync clocks and name a point of contact. With a checklist.",
   alternates: { canonical: "/cert-in-compliance" },
 };
 
