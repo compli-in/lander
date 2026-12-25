@@ -1,16 +1,23 @@
-# After Vercel finishes a production deploy, tell IndexNow search engines
+# After Vercel finishes a production deploy, and once a day (so scheduled blog
+# posts are announced on the day they go live), tell IndexNow search engines
 # (Bing and others) which pages exist so they re-read them quickly.
 name: IndexNow
 
 on:
   deployment_status:
+  schedule:
+    - cron: "30 0 * * *" # 00:30 UTC, just after scheduled posts go live
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   submit:
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    # Vercel names the environment "Production" or "Production – <project>".
+    if: >-
+      github.event_name != 'deployment_status' ||
+      (github.event.deployment_status.state == 'success' && startsWith(github.event.deployment.environment, 'Production'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
