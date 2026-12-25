@@ -94,7 +94,7 @@ gtag('config', '${measurementId}', { anonymize_ip: true });`}
         </>
       )}
       {asking && (
-        <div role="dialog" aria-label="Analytics cookies" className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-xl rounded-2xl border border-[color:var(--hair-strong)] bg-[color:var(--surface)] p-5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] sm:inset-x-auto sm:right-6 sm:bottom-6">
+        <div role="dialog" aria-label="Analytics cookies" className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-xl rounded-2xl border border-[color:var(--border)] bg-white p-5 shadow-[0_20px_50px_-16px_rgba(9,9,11,0.18)] sm:inset-x-auto sm:right-6 sm:bottom-6">
           <p className="text-sm leading-relaxed text-[color:var(--text-dim)]">
             May we count your visit? We use Google Analytics to see which pages are read. Nothing is loaded unless you say yes. Details in
             the{" "}
@@ -104,10 +104,10 @@ gtag('config', '${measurementId}', { anonymize_ip: true });`}
             .
           </p>
           <div className="mt-4 flex gap-2">
-            <button type="button" onClick={() => decide("granted")} className="rounded-full bg-[color:var(--text)] px-4 py-2 text-sm font-medium text-[color:var(--bg)] transition hover:bg-white">
+            <button type="button" onClick={() => decide("granted")} className="rounded-lg bg-[#09090b] px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-800">
               Allow analytics
             </button>
-            <button type="button" onClick={() => decide("denied")} className="rounded-full border border-[color:var(--hair-strong)] px-4 py-2 text-sm text-[color:var(--text)] transition hover:border-white/30">
+            <button type="button" onClick={() => decide("denied")} className="rounded-lg border border-[color:var(--border)] bg-white px-4 py-2 text-sm font-medium text-[color:var(--text)] transition hover:bg-zinc-50">
               No thanks
             </button>
           </div>

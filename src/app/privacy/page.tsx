@@ -4,6 +4,7 @@ import { LegalPage } from "@/components/LegalPage";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How Compli handles personal data collected through compli.in.",
+  alternates: { canonical: "/privacy" },
 };
 
 /** Privacy notice for the website. */

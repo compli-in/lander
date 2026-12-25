@@ -1,6 +1,1 @@
-<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="32" height="32" rx="8" fill="#0EA5E9"/>
-  <rect x="5" y="8" width="22" height="4" rx="2" fill="white"/>
-  <rect x="5" y="14" width="22" height="4" rx="2" fill="white" opacity="0.7"/>
-  <rect x="5" y="20" width="22" height="4" rx="2" fill="white" opacity="0.45"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 202" width="202" height="202"><title>compli.in</title><rect width="202" height="202" rx="38" fill="#FAF6EF"/><g fill="#111113" fill-rule="evenodd"><path d="M171 79 Q165 70 154 70Q144 70 137 82C120 57 89 73 89 98C89 125 120 136 137 113Q151 129 168 117L179 137Q186 150 174 161C157 181 133 190 103 190C49 190 14 154 14 101C14 48 49 12 104 12C137 12 164 24 178 46Q185 56 178 67Z"/><ellipse cx="125" cy="96.5" rx="14" ry="15"/><ellipse cx="168" cy="95.8" rx="13" ry="15"/></g></svg>

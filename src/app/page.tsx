@@ -1,5 +1,6 @@
 import { TopNav } from "@/components/TopNav";
 import { Hero } from "@/components/Hero";
+import { RoutingDiagram } from "@/components/RoutingDiagram";
 import { Scenario } from "@/components/Scenario";
 import { Platform } from "@/components/Platform";
 import { Agents } from "@/components/Agents";
@@ -9,26 +10,44 @@ import { faqs } from "@/data/faq";
 import { EarlyAccessForm } from "@/components/EarlyAccessForm";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Compli",
   url: "https://compli.in",
-  description: "The agentic compliance platform built in India. A knowledge graph of your company with AI agents working on it, covering the DPDP Act, CERT-In, ISO 27001 and SOC 2.",
+  description: "Security compliance, built in India. Our AI collects audit evidence from your tools, and our specialists help you fix gaps and write the policies your business needs. Covers the DPDP Act, CERT-In, RBI, SEBI CSCRF, ISO 27001, SOC 2, PCI DSS, GDPR and HIPAA.",
+  logo: "https://compli.in/brand/compli-ink.svg",
+  email: "hello@compli.in",
   foundingDate: "2026",
+  areaServed: "IN",
+  // Add the company's LinkedIn, X and GitHub pages here once they exist:
+  // search engines and AI answers use these to confirm who the company is.
   sameAs: [],
 };
 
 const websiteSchema = {
-  "@context": "https://schema.org", "@type": "WebSite", name: "Compli", url: "https://compli.in",
-  description: "India's agentic compliance platform.",
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Compli",
+  url: "https://compli.in",
+  inLanguage: "en-IN",
+  description: "Security compliance, built in India.",
 };
 
 const softwareSchema = {
-  "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Compli",
-  applicationCategory: "BusinessApplication", operatingSystem: "Web",
-  description: "Agentic compliance automation. A knowledge graph of your company, with AI agents that find gaps, draft fixes and gather proof for the DPDP Act, CERT-In, ISO 27001 and SOC 2.",
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Compli",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  url: "https://compli.in",
+  description: "AI agents collect audit evidence from your tools and draft fixes for a named person to approve, with specialists to help close the gaps. Covers the DPDP Act, CERT-In, RBI, SEBI CSCRF, ISO 27001, SOC 2, PCI DSS, GDPR and HIPAA.",
   offers: { "@type": "Offer", availability: "https://schema.org/InStock", price: "0", priceCurrency: "INR" },
 };
 
@@ -40,7 +59,7 @@ const faqSchema = {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[color:var(--bg)]">
+    <div className="min-h-screen bg-[#faf6ef] text-[#111113]">
       <JsonLd data={organizationSchema} />
       <JsonLd data={websiteSchema} />
       <JsonLd data={softwareSchema} />
@@ -48,13 +67,24 @@ export default function Home() {
       <TopNav />
       <main>
         <Hero />
+        <RoutingDiagram />
         <Scenario />
-        <CallToAction title="This is an ordinary night in Compli." body="Connect a read-only cloud role and see what your own graph finds by tomorrow morning." />
         <Platform />
         <Agents />
         <Trust />
+        <CallToAction title="Know what’s missing and what happens next." body="Connect a read-only role and see your first findings." />
         <Faq />
-        <section className="border-t border-[color:var(--hair)] bg-[color:var(--bg)] px-6 py-28"><EarlyAccessForm /></section>
+        <section className="relative overflow-hidden border-t border-[#e5dfd7] bg-[#faf6ef] px-4 py-20 sm:px-6 sm:py-24">
+          <div
+            className="halftone-dots pointer-events-none absolute inset-0 opacity-60"
+            style={{
+              maskImage: "radial-gradient(ellipse 65% 65% at 50% 50%, #000 10%, transparent 100%)",
+              WebkitMaskImage: "radial-gradient(ellipse 65% 65% at 50% 50%, #000 10%, transparent 100%)",
+            }}
+            aria-hidden="true"
+          />
+          <EarlyAccessForm />
+        </section>
       </main>
       <Footer />
     </div>

@@ -1,19 +1,51 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
 :root {
-  --bg: #0a0a0b;
-  --bg-card: #111113;
-  --border: #222226;
-  --text: #ededed;
-  --text-dim: #a1a1a6;
-  --text-muted: #8b8b93;
-  --accent: #7dd3fc;
-  --accent-cta: #ededed;
+  /* Warm editorial paper canvas (calm, minimal, high-trust) */
+  --bg: #faf6ef;
+  --bg-deep: #ffffff;
+  --bg-card: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f0ea;
+  --border: #e5dfd7;
+  --hair: rgba(18, 17, 15, 0.08);
+  --hair-strong: rgba(18, 17, 15, 0.14);
+  --text: #111113;
+  --text-dim: #343438;
+  --text-muted: #5c5c62;
+  --accent: #111113;
+  --signal: #ff6900;
+  --mist: #dce7ef;
+  --accent-cta: #111113;
   --warm: #b45309;
-  --cream: #f7f6f2;
-  --pass: #3ecf8e;
-  --med: #f5b544;
-  --high: #f2555a;
+  --cream: #faf6ef;
+  --pass: #059669;
+  --med: #d97706;
+  --high: #dc2626;
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Reserved strictly for technical code / graph canvases */
+.dark-panel {
+  --bg: #141311;
+  --bg-deep: #141311;
+  --bg-card: #1a1917;
+  --surface: #1a1917;
+  --surface-2: #22201d;
+  --border: #2e2b27;
+  --hair: rgba(255, 255, 255, 0.09);
+  --hair-strong: rgba(255, 255, 255, 0.15);
+  --text: #f5f3ef;
+  --text-dim: #b5b0a8;
+  --text-muted: #8e8980;
+  --accent: #dce7ef;
+  --accent-cta: #f5f3ef;
+  --pass: #34d399;
+  --med: #fbbf24;
+  --high: #f87171;
+  color: var(--text);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -24,19 +56,16 @@
   }
 }
 
-@import "tailwindcss";
-@plugin "@tailwindcss/typography";
-
 @theme inline {
-  --color-background: #F8FAFC;
-  --color-foreground: #0F172A;
-  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --color-background: #faf6ef;
+  --color-foreground: #111113;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-serif: var(--font-display), "Iowan Old Style", Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -44,41 +73,78 @@ body {
   color: var(--text);
 }
 
-/* Smooth scroll offset for fixed header */
-html {
-  scroll-padding-top: 80px;
-}
-
-/* ---- Home page: surfaces, hairlines and the few shared motions ---- */
-:root {
-  --bg-deep: #070708;
-  --surface: #111113;
-  --surface-2: #18181b;
-  --hair: rgba(255, 255, 255, 0.08);
-  --hair-strong: rgba(255, 255, 255, 0.14);
-}
-
+/* Calm, regular-medium display typography (effortless modern editorial feel) */
 .display {
-  font-family: var(--font-display), "Iowan Old Style", Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1.02;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
 }
 
-/* A product window: one hairline, one soft top highlight, no glow. */
-.window {
-  background: var(--surface);
-  border: 1px solid var(--hair);
-  border-radius: 14px;
-  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+.display em {
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+.display-accent {
+  color: var(--accent);
+}
+
+/* Soft stone outer ring halo around light product mockups */
+.ring-frame {
+  background: #ffffff;
+  border: 1px solid #e5dfd7;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 6px rgba(229, 223, 215, 0.42),
+    0 18px 48px -28px rgba(18, 17, 15, 0.16);
   overflow: hidden;
 }
 
-.hairline-grid {
-  background-image:
-    linear-gradient(var(--hair) 1px, transparent 1px),
-    linear-gradient(90deg, var(--hair) 1px, transparent 1px);
-  background-size: 64px 64px;
+/* Outer frame for dark technical canvases (Graph & MCP terminal) */
+.bezel {
+  background: rgba(229, 223, 215, 0.52);
+  border: 1px solid #ded7cd;
+  border-radius: 18px;
+  padding: 6px;
+  box-shadow: 0 22px 56px -30px rgba(18, 17, 15, 0.2);
+}
+
+@media (min-width: 640px) {
+  .bezel {
+    padding: 8px;
+  }
+}
+
+.window {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Subtle halftone paper dot texture */
+.halftone-dots {
+  background-image: radial-gradient(rgba(18, 17, 15, 0.085) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.graph-dot-canvas {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
 }
 
 @keyframes draw { to { stroke-dashoffset: 0; } }
@@ -86,5 +152,38 @@ html {
 .caret { animation: blink 1.1s steps(1) infinite; }
 @keyframes breathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 .breathe { animation: breathe 2.4s ease-in-out infinite; }
-@keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(0, -5px); } }
-@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes flow-dash { to { stroke-dashoffset: -32; } }
+.flow-line {
+  stroke-dasharray: 4 12;
+  animation: flow-dash 1.2s linear infinite;
+}
+@keyframes orbit-pulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.iso-float { animation: orbit-pulse 4.5s ease-in-out infinite; }
+.iso-float-delay {
+  animation: orbit-pulse 4.5s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+@keyframes danger-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.35); }
+  50% { box-shadow: 0 0 0 7px rgba(248, 113, 113, 0); }
+}
+.danger-pulse { animation: danger-pulse 2.2s ease-in-out infinite; }
+@keyframes beam-dash { to { stroke-dashoffset: -28; } }
+.beam-flow {
+  stroke-dasharray: 5 9;
+  animation: beam-dash 1.1s linear infinite;
+}
+.beam-flow-red {
+  stroke-dasharray: 5 9;
+  animation: beam-dash 0.9s linear infinite;
+}
+@keyframes pulse-dot-slow {
+  to { stroke-dashoffset: -40; }
+}
+.route-pulse {
+  stroke-dasharray: 6 34;
+  animation: pulse-dot-slow 1.9s linear infinite;
+}

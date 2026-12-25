@@ -5,7 +5,7 @@ import { TopNav } from "@/components/TopNav";
 describe("TopNav", () => {
   it("renders brand + all nav links + CTA", () => {
     render(<TopNav />);
-    expect(screen.getByText("compli.in")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /compli\.in home/i })).toBeInTheDocument();
     ["Story", "Platform", "Agents", "How it Works", "Blog"].forEach(l =>
       expect(screen.getByRole("link", { name: l })).toBeInTheDocument(),
     );
