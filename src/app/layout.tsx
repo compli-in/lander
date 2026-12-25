@@ -68,6 +68,10 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  // Site ownership checks for search engine webmaster tools (Bing also reads public/BingSiteAuth.xml).
+  verification: {
+    other: { "msvalidate.01": "5CF2DD5D21889E988A4859B2DA5EACBE" },
+  },
 };
 
 export default function RootLayout({
