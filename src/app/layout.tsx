@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s | Compli",
   },
   description:
-    "Our AI collects audit evidence from your tools. Our specialists help you fix gaps and write the policies your business needs. DPDP Act, CERT-In, RBI, SEBI CSCRF, ISO 27001, SOC 2, PCI DSS, GDPR and HIPAA.",
+    "AI collects audit evidence from your tools; our specialists fix gaps and write your policies. DPDP Act, CERT-In, RBI, SEBI, ISO 27001 and SOC 2, built in India.",
   keywords: [
     "agentic compliance",
     "compliance knowledge graph",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "compli.in · Security compliance, built in India",
     description:
-      "Our AI collects audit evidence from your tools. Our specialists help you fix gaps and write the policies your business needs. DPDP Act, CERT-In, RBI, SEBI CSCRF, ISO 27001, SOC 2, PCI DSS, GDPR and HIPAA.",
+      "AI collects audit evidence from your tools; our specialists fix gaps and write your policies. DPDP Act, CERT-In, RBI, SEBI, ISO 27001 and SOC 2, built in India.",
     url: "https://compli.in",
     siteName: "Compli",
     locale: "en_IN",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "compli.in · Security compliance, built in India",
     description:
-      "Our AI collects audit evidence from your tools. Our specialists help you fix gaps and write the policies your business needs. DPDP Act, CERT-In, RBI, SEBI CSCRF, ISO 27001, SOC 2, PCI DSS, GDPR and HIPAA.",
+      "AI collects audit evidence from your tools; our specialists fix gaps and write your policies. DPDP Act, CERT-In, RBI, SEBI, ISO 27001 and SOC 2, built in India.",
   },
   robots: {
     index: true,
