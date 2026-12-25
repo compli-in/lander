@@ -82,7 +82,7 @@ export default function DpdpCompliancePage() {
           <li><strong>Take reasonable security safeguards.</strong> The Rules name encryption, masking or tokenisation, access control, logs kept for at least one year, monitoring, backups and contracts that bind processors to the same standard.</li>
           <li><strong>Report breaches.</strong> Tell the Board and each affected person without delay, with a detailed report to the Board within 72 hours.</li>
           <li><strong>Honour data principal rights.</strong> Access, correction, completion, erasure, grievance redress and nomination, answered within the period you publish (no more than 90 days).</li>
-          <li><strong>Protect children's data.</strong> Get verifiable consent from a parent before processing a child&apos;s data, and do not track, profile or target advertising at children.</li>
+          <li><strong>Protect children&apos;s data.</strong> Get verifiable consent from a parent before processing a child&apos;s data, and do not track, profile or target advertising at children.</li>
           <li><strong>Publish a contact.</strong> A Data Protection Officer or another person who answers questions about your processing.</li>
         </ol>
         <p>

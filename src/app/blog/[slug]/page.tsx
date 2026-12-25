@@ -6,6 +6,9 @@ import { TopNav } from '@/components/TopNav';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 
+// Re-render hourly so scheduled posts appear on their date without a redeploy.
+export const revalidate = 3600;
+
 interface Props {
   params: Promise<{ slug: string }>;
 }
