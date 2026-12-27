@@ -1,14 +1,5 @@
-import { TopNav } from "@/components/TopNav";
-import { Hero } from "@/components/Hero";
-import { RoutingDiagram } from "@/components/RoutingDiagram";
-import { Scenario } from "@/components/Scenario";
-import { Platform } from "@/components/Platform";
-import { Agents } from "@/components/Agents";
-import { Trust } from "@/components/Trust";
-import { CallToAction, Faq } from "@/components/Faq";
 import { faqs } from "@/data/faq";
-import { EarlyAccessForm } from "@/components/EarlyAccessForm";
-import Footer from "@/components/Footer";
+import { HomePage } from "@/components/home/HomePage";
 import JsonLd from "@/components/JsonLd";
 import { socialLinks } from "@/data/social";
 import type { Metadata } from "next";
@@ -59,34 +50,12 @@ const faqSchema = {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#faf6ef] text-[#111113]">
+    <>
       <JsonLd data={organizationSchema} />
       <JsonLd data={websiteSchema} />
       <JsonLd data={softwareSchema} />
       <JsonLd data={faqSchema} />
-      <TopNav />
-      <main>
-        <Hero />
-        <RoutingDiagram />
-        <Scenario />
-        <Platform />
-        <Agents />
-        <Trust />
-        <CallToAction title="Know what’s missing and what happens next." body="Connect a read-only role and see your first findings." />
-        <Faq />
-        <section className="relative overflow-hidden border-t border-[#e5dfd7] bg-[#faf6ef] px-4 py-20 sm:px-6 sm:py-24">
-          <div
-            className="halftone-dots pointer-events-none absolute inset-0 opacity-60"
-            style={{
-              maskImage: "radial-gradient(ellipse 65% 65% at 50% 50%, #000 10%, transparent 100%)",
-              WebkitMaskImage: "radial-gradient(ellipse 65% 65% at 50% 50%, #000 10%, transparent 100%)",
-            }}
-            aria-hidden="true"
-          />
-          <EarlyAccessForm />
-        </section>
-      </main>
-      <Footer />
-    </div>
+      <HomePage />
+    </>
   );
 }
